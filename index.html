@@ -19,13 +19,16 @@ form{display:grid;gap:12px}.fields{display:grid;grid-template-columns:1fr 1fr;ga
 .toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.toolbar input{max-width:230px}.footer{text-align:center;color:#776787;font-size:11px;margin-top:18px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#49365e;color:white;padding:10px 16px;border-radius:30px;font-size:13px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
 @media(max-width:760px){.wrap{padding:19px 14px 45px}.hero{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:14px}.stat strong{font-size:23px}.grid{grid-template-columns:1fr}.panel{padding:16px}.fields{grid-template-columns:1fr 1fr}.toolbar input{max-width:none;flex:1}.hero-tag{font-size:12px}}
 @media(max-width:420px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.panel-head{align-items:flex-start}.item-top{align-items:flex-start;flex-direction:column}.item-numbers{white-space:normal}}
+
+#introDialog{width:min(92vw,590px);max-height:85vh;max-height:85dvh;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 20px 80px #49365e44;overflow:hidden}#introDialog::backdrop{background:#30223d99}#introDialog[open]{display:flex;flex-direction:column}.intro-head,.intro-foot{padding:16px 20px;background:#e8def5;display:flex;align-items:center;justify-content:space-between;gap:12px}.intro-head h2{margin:0;font-size:19px}.intro-body{padding:16px 20px;overflow:auto;overscroll-behavior:contain;line-height:1.7;font-size:14px}.intro-body p{margin:5px 0 15px}.intro-body strong{color:var(--accent)}.intro-foot .btn{width:100%;font-size:16px;padding:13px}.intro-close{border:0;background:transparent;color:var(--ink);font-size:24px;cursor:pointer}.intro-body .wish{text-align:center;color:var(--accent);font-weight:700}
 </style>
 </head>
 <body>
+<dialog id="introDialog" aria-labelledby="introTitle"><div class="intro-head"><h2 id="introTitle">📢 使用前小提醒</h2><button type="button" class="intro-close" id="introClose" aria-label="關閉">×</button></div><div class="intro-body"><p>歡迎使用 JxJ 應援交換管理工具 ♡</p><strong>01｜網頁版與主畫面 App</strong><p>網頁版與主畫面 App 的資料可能各自獨立，無法自動同步。建議先加入主畫面，再開始登記應援交換紀錄。</p><strong>02｜請固定使用同一個瀏覽器</strong><p>建議 iPhone 使用 Safari、Android 使用 Chrome，避免使用無痕模式或 Threads、Instagram 內建瀏覽器。不同裝置及瀏覽器的資料不會自動同步。</p><strong>03｜記得定期備份資料</strong><p>所有紀錄皆儲存在自己的裝置中，清除瀏覽器資料或移除 App 可能導致紀錄遺失。建議定期使用「完整備份 JSON」，CSV 則可作為交換清單留存。匯入 JSON 會取代目前資料，請先備份。</p><strong>04｜每日庫存獨立計算</strong><p>新增交換紀錄後，系統會自動預留當日應援物數量。前一天剩餘的庫存不會自動轉入隔天，請自行調整。</p><strong>05｜演唱會現場使用</strong><p>建議事先開啟網頁並確認資料已儲存，提前測試離線功能，避免現場網路壅塞影響使用。</p><strong>06｜關於這個小工具</strong><p>本工具為個人製作的非官方應援交換管理工具，功能仍可能有些不足，還請各位克拉多多見諒 &gt;&lt;</p><p class="wish">希望大家都能順利交換到喜歡的應援物，留下美好的 JxJ 台北場回憶！🐰🦌</p></div><div class="intro-foot"><button type="button" class="btn" id="introOkay">我知道了 ♡</button></div></dialog>
 <div class="wrap">
 <header class="hero">
- <div><div class="eyebrow">JEONGHAN X JOSHUA · TAIPEI</div><h1>ᴊxᴊ ᴊᴏᴜʀɴᴇʏ ɪɴᴛᴏ [ᴅʀᴇᴀᴍɪɴɢ] - ᴛᴀɪᴘᴇɪ</h1><p>2027 應援交換管理小帳本</p></div>
- <div class="hero-tag">2027.01.08 — 01.10</div>
+ <div><div class="eyebrow">JEONGHAN X JOSHUA · TAIPEI</div><h1>ᴊxᴊ ᴊᴏᴜʀɴᴇʏ ɪɴᴛᴏ [ᴅʀᴇᴀᴍɪɴɢ] - ᴛᴀɪᴘᴇɪ</h1></div>
+ <div><div class="hero-tag">2027.01.08 — 01.10</div><button type="button" class="btn ghost" id="introOpen" style="margin-top:8px">使用說明</button></div>
 </header>
 <section class="stats">
  <div class="stat"><small>應援物總庫存</small><strong id="totalStock">0</strong><span>目前登記的總數量</span></div>
@@ -190,4 +193,6 @@ $('backup').onclick=()=>{const a=document.createElement('a');const u=URL.createO
 $('restore').onchange=async()=>{try{const f=$('restore').files[0];if(!f)return;const x=JSON.parse(await f.text());if(!Array.isArray(x.items)||!Array.isArray(x.records)||!x.items.every(i=>typeof i.name==='string'&&/^[a-z0-9-]+$/i.test(i.id)&&Array.isArray(i.daily)&&i.daily.length===3&&i.daily.every(n=>Number.isInteger(n)&&n>=0))||!x.records.every(r=>/^[a-z0-9-]+$/i.test(r.id)&&x.items.some(i=>i.id===r.itemId)&&days.includes(r.day)&&Number.isInteger(r.qty)&&r.qty>0))throw Error();if(!confirm('匯入將取代目前資料，確定？'))return;const old=data;data=x;save();if(!persistent){data=old;throw Error()}resetForm();render();toast('備份已還原')}catch(e){alert('匯入失敗，請確認備份格式及儲存空間')}finally{$('restore').value=''}};
 if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
-</body></html>
+<script>
+(()=>{const d=document.getElementById('introDialog'), k='jxj_intro_seen_v1';function open(){if(!d.open)d.showModal()}function close(){try{localStorage.setItem(k,'1')}catch(e){}d.close()}document.getElementById('introOpen').onclick=open;document.getElementById('introClose').onclick=close;document.getElementById('introOkay').onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();close()});let seen=false;try{seen=localStorage.getItem(k)==='1'}catch(e){}if(!seen)open()})();
+</script></body></html>
