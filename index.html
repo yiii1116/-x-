@@ -21,6 +21,7 @@ form{display:grid;gap:12px}.fields{display:grid;grid-template-columns:1fr 1fr;ga
 @media(max-width:420px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.panel-head{align-items:flex-start}.item-top{align-items:flex-start;flex-direction:column}.item-numbers{white-space:normal}}
 
 #introDialog{width:min(92vw,590px);max-height:85vh;max-height:85dvh;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 20px 80px #49365e44;overflow:hidden}#introDialog::backdrop{background:#30223d99}#introDialog[open]{display:flex;flex-direction:column}.intro-head,.intro-foot{padding:16px 20px;background:#e8def5;display:flex;align-items:center;justify-content:space-between;gap:12px}.intro-head h2{margin:0;font-size:19px}.intro-body{padding:16px 20px;overflow:auto;overscroll-behavior:contain;line-height:1.7;font-size:14px}.intro-body p{margin:5px 0 15px}.intro-body strong{color:var(--accent)}.intro-foot .btn{width:100%;font-size:16px;padding:13px}.intro-close{border:0;background:transparent;color:var(--ink);font-size:24px;cursor:pointer}.intro-body .wish{text-align:center;color:var(--accent);font-weight:700}
+.daily-date{display:block;margin-bottom:12px;font-size:16px}.daily-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center}.daily-grid span{display:block;font-size:12px;color:var(--muted);white-space:nowrap}.daily-grid strong{display:block;font-size:20px;margin-top:4px;overflow-wrap:anywhere}.daily-grid .remaining strong{color:var(--green)}
 </style>
 </head>
 <body>
@@ -43,7 +44,7 @@ form{display:grid;gap:12px}.fields{display:grid;grid-template-columns:1fr 1fr;ga
 
 <section id="page-mine" class="page-view">
  <section class="panel">
-  <div class="panel-head"><div><h2 id="inventoryHeading">我的應援物庫存</h2><div class="hint">登記自己準備帶去的應援物，交換預留後會自動扣除可用數量。</div></div><button class="btn secondary" id="addItemBtn">＋ 新增我的應援</button></div>
+  <div class="panel-head"><div><h2 id="inventoryHeading">我的應援物庫存</h2><div class="hint">登記自己準備帶去的應援物，交換預留後會自動扣除可用數量。</div></div></div>
   <form id="itemForm" style="margin-bottom:16px"><input type="hidden" id="itemEdit"><div class="fields"><div class="field full"><label>應援物名稱</label><input id="itemName" required placeholder="例如：飲料杯袋"></div><div class="field"><label>1/8 庫存</label><input id="stock0" type="number" min="0" step="1" required value="0"></div><div class="field"><label>1/9 庫存</label><input id="stock1" type="number" min="0" step="1" required value="0"></div><div class="field"><label>1/10 庫存</label><input id="stock2" type="number" min="0" step="1" required value="0"></div></div><div class="toolbar"><button class="btn" type="button" id="saveItemBtn">儲存應援物</button><button class="btn ghost" type="button" id="resetItem">清空表單</button></div></form><div id="itemMessage" role="status" style="margin:8px 0;color:#557765;font-size:14px"></div><div id="dailySummary" class="inventory" style="margin-bottom:16px"></div><div id="inventory" class="inventory"><div class="empty">還沒有應援物品項，先新增一筆吧！</div></div>
  </section>
 
@@ -113,7 +114,7 @@ function totals(){
 }
 function usedFor(id,exceptId=''){return data.records.filter(r=>r.itemId===id&&r.id!==exceptId).reduce((s,r)=>s+Number(r.qty),0)}
 function renderItems(){
- $('dailySummary').innerHTML=days.map((d,k)=>{const total=data.items.reduce((s,i)=>s+Number(i.daily[k]),0),used=data.items.reduce((s,i)=>s+dayUsed(i.id,d),0),done=data.records.filter(r=>r.day===d&&r.done).reduce((s,r)=>s+Number(r.qty),0);return `<div class="item"><strong>${fmtDate(d)}</strong>　庫存 ${total}　待交換 ${used-done}　已交換 ${done}　<strong style="color:#557765">剩餘 ${total-used}</strong></div>`}).join('');
+ $('dailySummary').innerHTML=days.map((d,k)=>{const total=data.items.reduce((s,i)=>s+Number(i.daily[k]),0),used=data.items.reduce((s,i)=>s+dayUsed(i.id,d),0),done=data.records.filter(r=>r.day===d&&r.done).reduce((s,r)=>s+Number(r.qty),0);return `<div class="item"><strong class="daily-date">${fmtDate(d)}</strong><div class="daily-grid"><div><span>庫存</span><strong>${total}</strong></div><div><span>待交換</span><strong>${used-done}</strong></div><div><span>已交換</span><strong>${done}</strong></div><div class="remaining"><span>剩餘</span><strong>${total-used}</strong></div></div></div>`}).join('');
  $('inventory').innerHTML=data.items.length?data.items.map(i=>{
   const n=usedFor(i.id),remain=Number(i.qty)-n,pct=Number(i.qty)?Math.max(0,Math.min(100,n/Number(i.qty)*100)):0;
   return `<div class="item"><div class="item-top"><span class="item-name">${esc(i.name)}</span><span class="item-numbers">總數 ${i.qty}　已安排 ${n}　<strong style="color:${remain<0?'#a65e55':'#557765'}">剩餘 ${remain}</strong></span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="record-meta">${days.map((d,k)=>`${fmtDate(d)}：庫存 ${i.daily[k]} ／ 剩餘 ${i.daily[k]-dayUsed(i.id,d)}`).join("<br>")}</div><div class="item-actions"><button class="mini" onclick="editItem('${i.id}')">修改庫存</button><button class="mini" onclick="deleteItem('${i.id}')">刪除</button></div></div>`;
@@ -155,7 +156,7 @@ function itemMode(editing){$('inventoryHeading').textContent=editing?'修改應�
 function addItem(focus=true){$('itemForm').reset();$('itemEdit').value='';itemMode(false);$('itemMessage').textContent='';if(focus)$('itemName').focus();}
 function editItem(id){const i=data.items.find(x=>String(x.id)===String(id));if(!i)return;$('itemForm').reset();$('itemEdit').value=i.id;$('itemName').value=i.name;days.forEach((d,k)=>{$('stock'+k).value=i.daily[k]??0;});itemMode(true);$('itemMessage').textContent='';$('itemForm').scrollIntoView({behavior:'smooth',block:'start'});}
 $('resetItem').onclick=addItem;
-function storeItem(){try{const id=$('itemEdit').value,name=$('itemName').value.trim(),daily=days.map((d,k)=>Number($('stock'+k).value));if(!name||daily.some((v,k)=>!Number.isInteger(v)||v<dayUsed(id,days[k]))){$('itemMessage').textContent='請輸入名稱及有效庫存，不可低於當日已安排數量';return;}const item={id:id||uid(),name,daily,qty:daily.reduce((a,b)=>a+b,0)};if(id)data.items[data.items.findIndex(i=>i.id===id)]=item;else data.items.push(item);save();render();addItem(false);$('itemMessage').textContent='已新增／更新 '+name+'，總庫存 '+item.qty+' 個。'+(persistent?'':' 注意：此瀏覽器禁止永久儲存，重新開啟可能遺失資料。');toast('應援物已儲存');}catch(err){$('itemMessage').textContent='儲存失敗：'+err.message;}}
+function storeItem(){try{const id=$('itemEdit').value,name=$('itemName').value.trim(),daily=days.map((d,k)=>Number($('stock'+k).value));if(!name||daily.some((v,k)=>!Number.isInteger(v)||v<dayUsed(id,days[k]))){$('itemMessage').textContent='請輸入名稱及有效庫存，不可低於當日已安排數量';return;}const item={id:id||uid(),name,daily,qty:daily.reduce((a,b)=>a+b,0)};if(id)data.items[data.items.findIndex(i=>i.id===id)]=item;else data.items.push(item);const savedQty=daily.reduce((a,b)=>a+b,0);save();render();addItem(false);$('itemMessage').textContent=(id?'已更新 ':'已新增 ')+name+'，總庫存 '+savedQty+' 個。'+(persistent?'':' 注意：此瀏覽器禁止永久儲存，重新開啟可能遺失資料。');toast('應援物已儲存');}catch(err){$('itemMessage').textContent='儲存失敗：'+err.message;}}
 $('saveItemBtn').onclick=storeItem; $('itemForm').onsubmit=e=>{e.preventDefault();storeItem();};
 function deleteItem(id){if(data.records.some(r=>r.itemId===id)){toast('此品項仍有交換紀錄，請先刪除或修改紀錄');return}if(confirm('確定刪除此應援品項？')){data.items=data.items.filter(i=>i.id!==id);save();render()}}
 function resetForm(){ $('exchangeForm').reset();photoVersion++;photoBusy=false;photoData='';showPhoto();updateLink();$('editId').value='';$('receiveQty').value=0;$('formTitle').textContent='新增交換紀錄';$('saveBtn').textContent='儲存交換紀錄';$('cancelEdit').hidden=true;refreshOptions(); }
@@ -182,7 +183,7 @@ function editRecord(id){
 }
 function toggleDone(id){const r=data.records.find(x=>x.id===id);r.done=!r.done;save();render();toast(r.done?'已標記為完成交換':'已改回待交換')}
 function deleteRecord(id){if(confirm('確定刪除這筆交換紀錄？我的應援預留數量會同步釋出。')){data.records=data.records.filter(r=>r.id!==id);save();render();toast('紀錄已刪除')}}
-$('cancelEdit').onclick=resetForm;$('addItemBtn').onclick=addItem;$('search').oninput=renderRecords;$('statusFilter').onchange=renderRecords;
+$('cancelEdit').onclick=resetForm;$('search').oninput=renderRecords;$('statusFilter').onchange=renderRecords;
 document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-day]').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeDay=b.dataset.day;renderRecords()});
 $('exportBtn').onclick=()=>{
  const rows=[['日期','交換對象','我提供的應援','提供數量','對方提供的應援','收到數量','對方主頁','狀態','備註'],...data.records.map(r=>[fmtDate(r.day),r.person,data.items.find(i=>i.id===r.itemId)?.name||'',r.qty,r.receiveName||'',r.receiveQty||0,r.profile,r.done?'已完成':'待交換',r.note])];
