@@ -23,7 +23,7 @@ form{display:grid;gap:12px}.fields{display:grid;grid-template-columns:1fr 1fr;ga
 #introDialog{width:min(92vw,590px);max-height:85vh;max-height:85dvh;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 20px 80px #49365e44;overflow:hidden}#introDialog::backdrop{background:#30223d99}#introDialog[open]{display:flex;flex-direction:column}.intro-head,.intro-foot{padding:16px 20px;background:#e8def5;display:flex;align-items:center;justify-content:space-between;gap:12px}.intro-head h2{margin:0;font-size:19px}.intro-body{padding:16px 20px;overflow:auto;overscroll-behavior:contain;line-height:1.7;font-size:14px}.intro-body p{margin:5px 0 15px}.intro-body strong{color:var(--accent)}.intro-foot .btn{width:100%;font-size:16px;padding:13px}.intro-close{border:0;background:transparent;color:var(--ink);font-size:24px;cursor:pointer}.intro-body .wish{text-align:center;color:var(--accent);font-weight:700}
 .daily-date{display:block;margin-bottom:12px;font-size:16px}.daily-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;text-align:center}.daily-grid span{display:block;font-size:12px;color:var(--muted);white-space:nowrap}.daily-grid strong{display:block;font-size:20px;margin-top:4px;overflow-wrap:anywhere}.daily-grid .remaining strong{color:var(--green)}
 </style>
-<meta name="jxj-version" content="1.7.0">
+<meta name="jxj-version" content="1.8.0">
 </head>
 <body>
 <dialog id="introDialog" aria-labelledby="introTitle"><div class="intro-head"><h2 id="introTitle">📢 使用前小提醒</h2><button type="button" class="intro-close" id="introClose" aria-label="關閉">×</button></div><div class="intro-body"><p>歡迎使用 JxJ 應援交換管理工具 ♡</p><strong>01｜網頁版與主畫面 App</strong><p>網頁版與主畫面 App 的資料可能各自獨立，無法自動同步。建議先加入主畫面，再開始登記應援交換紀錄。</p><strong>02｜請固定使用同一個瀏覽器</strong><p>建議 iPhone 使用 Safari、Android 使用 Chrome，避免使用無痕模式或 Threads、Instagram 內建瀏覽器。不同裝置及瀏覽器的資料不會自動同步。</p><strong>03｜記得定期備份資料</strong><p>所有紀錄皆儲存在自己的裝置中，清除瀏覽器資料或移除 App 可能導致紀錄遺失。建議定期使用「完整備份 JSON」，CSV 則可作為交換清單留存。匯入 JSON 會取代目前資料，請先備份。</p><strong>04｜每日庫存獨立計算</strong><p>新增交換紀錄後，系統會自動預留當日應援物數量。前一天剩餘的庫存不會自動轉入隔天，請自行調整。</p><strong>05｜演唱會現場使用</strong><p>建議事先開啟網頁並確認資料已儲存，提前測試離線功能，避免現場網路壅塞影響使用。</p><strong>06｜關於這個小工具</strong><p>本工具為個人製作的非官方應援交換管理工具，功能仍可能有些不足，還請各位克拉多多見諒 &gt;&lt;</p><p class="wish">希望大家都能順利交換到喜歡的應援物，留下美好的 JxJ 台北場回憶！🐰🦌</p></div><div class="intro-foot"><button type="button" class="btn" id="introOkay">我知道了 ♡</button></div></dialog>
@@ -53,10 +53,6 @@ form{display:grid;gap:12px}.fields{display:grid;grid-template-columns:1fr 1fr;ga
 
 <section id="page-received" class="page-view" hidden>
  <section class="panel">
-  <div class="panel-head"><div><h2>我交換到的應援</h2><div class="hint">記錄對方要給你的應援物；完成交換後會列入已收到數量。</div></div></div>
-  <div id="receivedSummary" class="inventory"><div class="empty">尚未登記收到的應援物。</div></div>
- </section>
- <section class="panel">
   <div class="panel-head"><div><h2 id="formTitle">新增交換紀錄</h2><div class="hint">填寫你提供的應援，以及對方要交換給你的應援。</div></div><button class="btn ghost" id="exportBtn">匯出 CSV</button></div>
   <form id="exchangeForm">
    <input type="hidden" id="editId">
@@ -70,7 +66,7 @@ form{display:grid;gap:12px}.fields{display:grid;grid-template-columns:1fr 1fr;ga
     <div class="field full"><label for="profile">對方主頁連結</label><input id="profile" type="url" placeholder="https://..."><a id="profilePreview" class="link" target="_blank" rel="noopener noreferrer" hidden>開啟對方主頁 ↗</a></div>
     <div class="field full"><label for="photo">應援物照片</label><input id="photo" type="file" accept="image/*"><img id="photoPreview" hidden style="max-width:220px;max-height:180px;object-fit:contain;border-radius:10px"><button type="button" class="mini" id="removePhoto" hidden>移除照片</button></div><div class="field full"><label for="note">備註（地點、時間、其他交換內容）</label><textarea id="note" placeholder="例如：下午場入口附近面交；約 15:00"></textarea></div>
    </div>
-   <label class="checkline"><input type="checkbox" id="isDone"> 已經完成交換（收到的應援也會計入已收到）</label>
+   <label class="checkline"><input type="checkbox" id="isDone"> 已經完成交換</label>
    <div class="toolbar"><button class="btn" type="submit" id="saveBtn">儲存交換紀錄</button><button class="btn ghost" type="button" id="cancelEdit" hidden>取消編輯</button></div>
   </form>
  </section>
@@ -83,7 +79,7 @@ form{display:grid;gap:12px}.fields{display:grid;grid-template-columns:1fr 1fr;ga
   <div id="records" class="records"><div class="empty">目前還沒有交換紀錄。</div></div>
  </section>
 </section>
-<section class="panel"><h2>資料備份與使用說明</h2><p class="hint">請使用 Safari 或 Chrome。資料只存在目前瀏覽器或主畫面 App，裝置間不會同步。建議先加入主畫面再開始登記，並定期完整備份。離線使用需先在線上開啟網頁。</p><div class="toolbar"><button class="btn secondary" id="backup">完整備份 JSON</button><label class="btn ghost">匯入備份<input type="file" id="restore" accept=".json,application/json" hidden></label></div></section><div class="footer">ᴊxᴊ ᴊᴏᴜʀɴᴇʏ ɪɴᴛᴏ [ᴅʀᴇᴀᴍɪɴɢ] - ᴛᴀɪᴘᴇɪ · v1.7.0</div>
+<section class="panel"><h2>資料備份與使用說明</h2><p class="hint">請使用 Safari 或 Chrome。資料只存在目前瀏覽器或主畫面 App，裝置間不會同步。建議先加入主畫面再開始登記，並定期完整備份。離線使用需先在線上開啟網頁。</p><div class="toolbar"><button class="btn secondary" id="backup">完整備份 JSON</button><label class="btn ghost">匯入備份<input type="file" id="restore" accept=".json,application/json" hidden></label></div></section><div class="footer">ᴊxᴊ ᴊᴏᴜʀɴᴇʏ ɪɴᴛᴏ [ᴅʀᴇᴀᴍɪɴɢ] - ᴛᴀɪᴘᴇɪ · v1.8.0</div>
 </div>
 <div class="toast" id="toast"></div>
 <script>
@@ -131,17 +127,6 @@ let photoData='',photoBusy=false,photoVersion=0;
 function showPhoto(){ $('photoPreview').hidden=!photoData;$('removePhoto').hidden=!photoData;if(photoData)$('photoPreview').src=photoData;else $('photoPreview').removeAttribute('src'); }
 $('removePhoto').onclick=()=>{photoVersion++;photoBusy=false;photoData='';$('photo').value='';showPhoto()};
 $('photo').onchange=async()=>{const f=$('photo').files[0];if(!f)return;const version=++photoVersion;photoBusy=true;try{const img=new Image();const url=URL.createObjectURL(f);try{img.src=url;await img.decode();const scale=Math.min(1,900/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);if(version===photoVersion){photoData=c.toDataURL('image/jpeg',.65);showPhoto()}}finally{URL.revokeObjectURL(url)}}catch(e){toast('照片讀取失敗，請改用 JPG 或 PNG')}finally{if(version===photoVersion)photoBusy=false}};
-function renderReceived(){
- const summary={};
- data.records.forEach(r=>{
-  const name=(r.receiveName||'').trim(); if(!name||Number(r.receiveQty)<=0)return;
-  if(!summary[name])summary[name]={planned:0,got:0};
-  summary[name].planned+=Number(r.receiveQty);
-  if(r.done)summary[name].got+=Number(r.receiveQty);
- });
- const entries=Object.entries(summary);
- $('receivedSummary').innerHTML=entries.length?entries.map(([name,v])=>`<div class="item"><div class="item-top"><span class="item-name">${esc(name)}</span><span class="item-numbers">預計收到 ${v.planned}　<strong style="color:#557765">已收到 ${v.got}</strong>　尚未收到 ${v.planned-v.got}</span></div><div class="bar"><i style="width:${v.planned?Math.min(100,v.got/v.planned*100):0}%"></i></div></div>`).join(''):'<div class="empty">尚未登記收到的應援物。新增交換紀錄時填寫「對方提供的應援物」，這裡就會自動整理。</div>';
-}
 function renderRecords(){
  const q=$('search').value.trim().toLowerCase(),sf=$('statusFilter').value;
  let arr=data.records.filter(r=>(activeDay==='all'||r.day===activeDay)&&(sf==='all'||(sf==='done'?r.done:!r.done))&&[r.person,r.note,data.items.find(i=>i.id===r.itemId)?.name,r.receiveName].join(' ').toLowerCase().includes(q));
@@ -152,7 +137,7 @@ function renderRecords(){
   return `<article class="record"><div class="record-top"><div><div class="person">${esc(r.person)}</div><div class="date">${fmtDate(r.day)}</div></div><span class="status ${r.done?'done':''}">${r.done?'已完成':'待交換'}</span></div><div class="record-meta">我提供：<strong>${esc(item?.name||'已刪除品項')}</strong> × ${r.qty}<br>對方提供：<strong>${esc(r.receiveName||'未填寫')}</strong> × ${Number(r.receiveQty||0)}${r.note?`<br>備註：${esc(r.note)}`:''}</div>${r.photo&&/^data:image\/jpeg;base64,/.test(r.photo)?`<img src="${esc(r.photo)}" alt="應援物照片" style="max-width:100%;max-height:240px;object-fit:contain;border-radius:10px">`:""}<div class="record-actions">${safeUrl(r.profile)?`<a class="link" href="${esc(safeUrl(r.profile))}" target="_blank" rel="noopener">開啟對方主頁 ↗</a>`:''}<span style="flex:1"></span><button class="mini" onclick="toggleDone('${r.id}')">${r.done?'改為待交換':'標記已交換'}</button><button class="mini" onclick="editRecord('${r.id}')">編輯</button><button class="mini" onclick="deleteRecord('${r.id}')">刪除</button></div></article>`;
  }).join(''):'<div class="empty">沒有符合條件的交換紀錄。</div>';
 }
-function render(){totals();renderItems();renderReceived();renderRecords()}
+function render(){totals();renderItems();renderRecords()}
 function itemMode(editing){$('inventoryHeading').textContent=editing?'修改應援物庫存':'我的應援物庫存';$('saveItemBtn').textContent=editing?'儲存修改':'儲存應援物';$('resetItem').textContent=editing?'取消修改':'清空表單';}
 function addItem(focus=true){$('itemForm').reset();$('itemEdit').value='';itemMode(false);$('itemMessage').textContent='';if(focus)$('itemName').focus();}
 function editItem(id){const i=data.items.find(x=>String(x.id)===String(id));if(!i)return;$('itemForm').reset();$('itemEdit').value=i.id;$('itemName').value=i.name;days.forEach((d,k)=>{$('stock'+k).value=i.daily[k]??0;});itemMode(true);$('itemMessage').textContent='';$('itemForm').scrollIntoView({behavior:'smooth',block:'start'});}
@@ -199,5 +184,5 @@ if('serviceWorker' in navigator && location.protocol==='https:')navigator.servic
 <script>
 (()=>{const d=document.getElementById('introDialog'), k='jxj_intro_seen_v1';function open(){if(!d.open)d.showModal()}function close(){try{localStorage.setItem(k,'1')}catch(e){}d.close()}document.getElementById('introOpen').onclick=open;document.getElementById('introClose').onclick=close;document.getElementById('introOkay').onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();close()});let seen=false;try{seen=localStorage.getItem(k)==='1'}catch(e){}if(!seen)open()})();
 </script><script>
-(()=>{const version='1.7.0',button=document.getElementById('checkUpdate'),status=document.getElementById('updateStatus');let ready=false;button.onclick=async()=>{if(ready){location.replace(new URL('./?v='+Date.now(),location.href).href);return;}button.disabled=true;status.textContent='正在檢查更新…';try{const url=new URL('./index.html',location.href);url.searchParams.set('check',Date.now());const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw Error('network');const doc=new DOMParser().parseFromString(await res.text(),'text/html');const latest=doc.querySelector('meta[name="jxj-version"]')?.content;if(!latest)throw Error('version');if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update();}if(latest===version){status.textContent='目前已是最新版本 v'+version;}else{ready=true;status.textContent='發現新版 v'+latest+'，請先儲存正在編輯的表單。';button.textContent='重新載入新版';}}catch(e){status.textContent='無法確認更新，請確認網路連線後再試。';}finally{button.disabled=false;}};})();
+(()=>{const version='1.8.0',button=document.getElementById('checkUpdate'),status=document.getElementById('updateStatus');let ready=false;button.onclick=async()=>{if(ready){location.replace(new URL('./?v='+Date.now(),location.href).href);return;}button.disabled=true;status.textContent='正在檢查更新…';try{const url=new URL('./index.html',location.href);url.searchParams.set('check',Date.now());const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw Error('network');const doc=new DOMParser().parseFromString(await res.text(),'text/html');const latest=doc.querySelector('meta[name="jxj-version"]')?.content;if(!latest)throw Error('version');if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update();}if(latest===version){status.textContent='目前已是最新版本 v'+version;}else{ready=true;status.textContent='發現新版 v'+latest+'，請先儲存正在編輯的表單。';button.textContent='重新載入新版';}}catch(e){status.textContent='無法確認更新，請確認網路連線後再試。';}finally{button.disabled=false;}};})();
 </script></body></html>
