@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f3ed">
+<title>ᴊxᴊ ᴊᴏᴜʀɴᴇʏ ɪɴᴛᴏ [ᴅʀᴇᴀᴍɪɴɢ] - ᴛᴀɪᴘᴇɪ</title>
+<style>
+:root{--bg:#f7f3ed;--paper:#fffdf9;--ink:#342f2b;--muted:#8b8178;--line:#e9e1d7;--accent:#8d7165;--accent2:#d9c3b4;--green:#557765;--red:#a65e55;--shadow:0 8px 28px rgba(73,55,42,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Noto Sans TC",sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:26px 22px 60px}.hero{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin:8px 0 24px}.eyebrow{font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:700}.hero h1{font-size:clamp(25px,4vw,38px);margin:8px 0 5px;letter-spacing:.02em}.hero p{margin:0;color:var(--muted);font-size:14px}.hero-tag{background:#eee4db;color:#765e52;padding:9px 14px;border-radius:30px;font-size:13px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.stat{padding:17px 18px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;margin-top:5px;font-weight:700}.stat span{font-size:12px;color:var(--muted)}
+.page-view[hidden]{display:none}.page-tabs{margin:20px 0 14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 14px}.tab{border:1px solid var(--line);background:var(--paper);padding:10px 17px;border-radius:30px;color:var(--muted);cursor:pointer;font:inherit;font-size:14px}.tab.active{background:var(--ink);color:white;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.panel{padding:20px;margin-bottom:16px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.panel h2{font-size:17px;margin:0}.hint{font-size:12px;color:var(--muted);margin-top:4px}.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--ink);color:#fff;cursor:pointer;font:inherit;font-size:13px}.btn.secondary{background:#eee7df;color:#5f5148}.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}.btn.danger{background:#f5e8e5;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
+.inventory{display:grid;gap:11px}.item{border:1px solid var(--line);border-radius:13px;padding:13px}.item-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.item-name{font-weight:700}.item-numbers{font-size:12px;color:var(--muted);white-space:nowrap}.bar{height:7px;background:#eee8e1;border-radius:8px;overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;background:var(--accent2);border-radius:8px}.item-actions{display:flex;gap:7px;justify-content:flex-end}.mini{font-size:12px;padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:white;color:var(--muted);cursor:pointer}
+form{display:grid;gap:12px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fffdfa;color:var(--ink);font:inherit;font-size:14px;min-width:0}textarea{min-height:72px;resize:vertical}.checkline{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.checkline input{width:auto}
+.records{display:grid;gap:10px}.record{border:1px solid var(--line);border-radius:13px;padding:14px;display:grid;gap:9px}.record-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.person{font-weight:700}.date{font-size:12px;color:var(--muted)}.record-meta{font-size:13px;color:#625951;line-height:1.6}.status{font-size:11px;border-radius:30px;padding:5px 9px;white-space:nowrap;background:#f5eee6;color:#8a6d5b}.status.done{background:#e8f0eb;color:var(--green)}.record-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.link{font-size:12px;color:#826657;text-decoration:none;border-bottom:1px solid #cdb9ab}.empty{padding:28px 10px;text-align:center;color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.toolbar input{max-width:230px}.footer{text-align:center;color:#a49a91;font-size:11px;margin-top:18px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#342f2b;color:white;padding:10px 16px;border-radius:30px;font-size:13px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
+@media(max-width:760px){.wrap{padding:19px 14px 45px}.hero{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{padding:14px}.stat strong{font-size:23px}.grid{grid-template-columns:1fr}.panel{padding:16px}.fields{grid-template-columns:1fr 1fr}.toolbar input{max-width:none;flex:1}.hero-tag{font-size:12px}}
+@media(max-width:420px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.panel-head{align-items:flex-start}.item-top{align-items:flex-start;flex-direction:column}.item-numbers{white-space:normal}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+ <div><div class="eyebrow">JEONGHAN X JOSHUA · TAIPEI</div><h1>ᴊxᴊ ᴊᴏᴜʀɴᴇʏ ɪɴᴛᴏ [ᴅʀᴇᴀᴍɪɴɢ] - ᴛᴀɪᴘᴇɪ</h1><p>2027 應援交換管理小帳本</p></div>
+ <div class="hero-tag">2027.01.08 — 01.10</div>
+</header>
+<section class="stats">
+ <div class="stat"><small>應援物總庫存</small><strong id="totalStock">0</strong><span>目前登記的總數量</span></div>
+ <div class="stat"><small>已預留／安排</small><strong id="reserved">0</strong><span>包含尚未完成的交換</span></div>
+ <div class="stat"><small>已交換完成</small><strong id="completed">0</strong><span>已確認交付的數量</span></div>
+ <div class="stat"><small>可交換剩餘</small><strong id="available">0</strong><span>總庫存 − 已安排數量</span></div>
+</section>
+<div class="tabs page-tabs" role="tablist" aria-label="應援頁面">
+ <button class="tab active" data-page="mine">我的應援物統計</button>
+ <button class="tab" data-page="received">交換紀錄</button>
+</div>
+
+<section id="page-mine" class="page-view">
+ <section class="panel">
+  <div class="panel-head"><div><h2>我的應援物庫存</h2><div class="hint">登記自己準備帶去的應援物，交換預留後會自動扣除可用數量。</div></div><button class="btn secondary" id="addItemBtn">＋ 新增我的應援</button></div>
+  <form id="itemForm" style="margin-bottom:16px"><input type="hidden" id="itemEdit"><div class="fields"><div class="field full"><label>應援物名稱</label><input id="itemName" required placeholder="例如：飲料杯袋"></div><div class="field"><label>1/8 庫存</label><input id="stock0" type="number" min="0" step="1" required value="0"></div><div class="field"><label>1/9 庫存</label><input id="stock1" type="number" min="0" step="1" required value="0"></div><div class="field"><label>1/10 庫存</label><input id="stock2" type="number" min="0" step="1" required value="0"></div></div><div class="toolbar"><button class="btn" type="button" id="saveItemBtn">儲存應援物</button><button class="btn ghost" type="button" id="resetItem">清空表單</button></div></form><div id="itemMessage" role="status" style="margin:8px 0;color:#557765;font-size:14px"></div><div id="dailySummary" class="inventory" style="margin-bottom:16px"></div><div id="inventory" class="inventory"><div class="empty">還沒有應援物品項，先新增一筆吧！</div></div>
+ </section>
+
+</section>
+
+<section id="page-received" class="page-view" hidden>
+ <section class="panel">
+  <div class="panel-head"><div><h2>我交換到的應援</h2><div class="hint">記錄對方要給你的應援物；完成交換後會列入已收到數量。</div></div></div>
+  <div id="receivedSummary" class="inventory"><div class="empty">尚未登記收到的應援物。</div></div>
+ </section>
+ <section class="panel">
+  <div class="panel-head"><div><h2 id="formTitle">新增交換紀錄</h2><div class="hint">填寫你提供的應援，以及對方要交換給你的應援。</div></div><button class="btn ghost" id="exportBtn">匯出 CSV</button></div>
+  <form id="exchangeForm">
+   <input type="hidden" id="editId">
+   <div class="fields">
+    <div class="field"><label for="person">對方暱稱/帳號 *</label><input id="person" required placeholder="例如：尹淨漢"></div>
+    <div class="field"><label for="day">交換日期 *</label><select id="day" required><option value="2027-01-08">1/8（五）</option><option value="2027-01-09">1/9（六）</option><option value="2027-01-10">1/10（日）</option></select></div>
+    <div class="field"><label for="itemSelect">我提供的應援物 *</label><select id="itemSelect" required><option value="">請先新增庫存品項</option></select></div>
+    <div class="field"><label for="qty">我提供的數量 *</label><input id="qty" type="number" min="1" step="1" required placeholder="例如：2"></div>
+    <div class="field"><label for="receiveName">對方提供的應援物</label><input id="receiveName" ></div>
+    <div class="field"><label for="receiveQty">交換數量</label><input id="receiveQty" type="number" min="0" step="1" placeholder="例如：1" value="0"></div>
+    <div class="field full"><label for="profile">對方主頁連結</label><input id="profile" type="url" placeholder="https://..."><a id="profilePreview" class="link" target="_blank" rel="noopener noreferrer" hidden>開啟對方主頁 ↗</a></div>
+    <div class="field full"><label for="photo">應援物照片</label><input id="photo" type="file" accept="image/*"><img id="photoPreview" hidden style="max-width:220px;max-height:180px;object-fit:contain;border-radius:10px"><button type="button" class="mini" id="removePhoto" hidden>移除照片</button></div><div class="field full"><label for="note">備註（地點、時間、其他交換內容）</label><textarea id="note" placeholder="例如：下午場入口附近面交；約 15:00"></textarea></div>
+   </div>
+   <label class="checkline"><input type="checkbox" id="isDone"> 已經完成交換（收到的應援也會計入已收到）</label>
+   <div class="toolbar"><button class="btn" type="submit" id="saveBtn">儲存交換紀錄</button><button class="btn ghost" type="button" id="cancelEdit" hidden>取消編輯</button></div>
+  </form>
+ </section>
+ <section class="panel">
+  <div class="panel-head"><div><h2>交換對象與進度</h2><div class="hint" id="recordCount">目前 0 筆紀錄</div></div></div>
+  <div class="tabs" style="margin:0 0 13px">
+   <button class="tab active" data-day="all">全部日期</button><button class="tab" data-day="2027-01-08">1/8（五）</button><button class="tab" data-day="2027-01-09">1/9（六）</button><button class="tab" data-day="2027-01-10">1/10（日）</button>
+  </div>
+  <div class="toolbar" style="margin-bottom:13px"><input id="search" placeholder="搜尋對象、品項或備註…"><select id="statusFilter" style="max-width:130px"><option value="all">全部狀態</option><option value="pending">待交換</option><option value="done">已完成</option></select></div>
+  <div id="records" class="records"><div class="empty">目前還沒有交換紀錄。</div></div>
+ </section>
+</section>
+<section class="panel"><h2>資料備份與使用說明</h2><p class="hint">請使用 Safari 或 Chrome。資料只存在目前瀏覽器或主畫面 App，裝置間不會同步。建議先加入主畫面再開始登記，並定期完整備份。離線使用需先在線上開啟網頁。</p><div class="toolbar"><button class="btn secondary" id="backup">完整備份 JSON</button><label class="btn ghost">匯入備份<input type="file" id="restore" accept=".json,application/json" hidden></label></div></section><div class="footer">ᴊxᴊ ᴊᴏᴜʀɴᴇʏ ɪɴᴛᴏ [ᴅʀᴇᴀᴍɪɴɢ] - ᴛᴀɪᴘᴇɪ</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='jxj_exchange_2027_v1';
+let data;try{data=JSON.parse(localStorage.getItem(KEY)||'{"items":[],"records":[]}')}catch(e){data={items:[],records:[]};}
+data.items=data.items||[]; data.records=data.records||[];
+data.records.forEach(r=>{if(r.receiveName===undefined)r.receiveName='';if(r.receiveQty===undefined)r.receiveQty=0;});
+let activeDay='all';
+const $=id=>document.getElementById(id);
+let persistent=true; const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));persistent=true}catch(e){persistent=false;}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);
+const days=['2027-01-08','2027-01-09','2027-01-10'];
+const dayUsed=(id,d,except='')=>data.records.filter(r=>r.itemId===id&&r.day===d&&r.id!==except).reduce((s,r)=>s+Number(r.qty),0);
+data.items.forEach(i=>{if(!i.daily){i.daily=days.map(d=>dayUsed(i.id,d));i.daily[0]+=Math.max(0,Number(i.qty)-i.daily.reduce((a,b)=>a+b,0));}});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate=d=>({'2027-01-08':'1/8（五）','2027-01-09':'1/9（六）','2027-01-10':'1/10（日）'}[d]||d);
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+function showPage(page){
+ document.querySelectorAll('.page-view').forEach(v=>v.hidden=true);
+ $('page-'+page).hidden=false;
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function totals(){
+ const total=data.items.reduce((s,i)=>s+Number(i.qty),0);
+ const reserved=data.records.reduce((s,r)=>s+Number(r.qty),0);
+ const completed=data.records.filter(r=>r.done).reduce((s,r)=>s+Number(r.qty),0);
+ $('totalStock').textContent=total;$('reserved').textContent=reserved;$('completed').textContent=completed;$('available').textContent=total-reserved;
+}
+function usedFor(id,exceptId=''){return data.records.filter(r=>r.itemId===id&&r.id!==exceptId).reduce((s,r)=>s+Number(r.qty),0)}
+function renderItems(){
+ $('dailySummary').innerHTML=days.map((d,k)=>{const total=data.items.reduce((s,i)=>s+Number(i.daily[k]),0),used=data.items.reduce((s,i)=>s+dayUsed(i.id,d),0),done=data.records.filter(r=>r.day===d&&r.done).reduce((s,r)=>s+Number(r.qty),0);return `<div class="item"><strong>${fmtDate(d)}</strong>　庫存 ${total}　待交換 ${used-done}　已交換 ${done}　<strong style="color:#557765">剩餘 ${total-used}</strong></div>`}).join('');
+ $('inventory').innerHTML=data.items.length?data.items.map(i=>{
+  const n=usedFor(i.id),remain=Number(i.qty)-n,pct=Number(i.qty)?Math.max(0,Math.min(100,n/Number(i.qty)*100)):0;
+  return `<div class="item"><div class="item-top"><span class="item-name">${esc(i.name)}</span><span class="item-numbers">總數 ${i.qty}　已安排 ${n}　<strong style="color:${remain<0?'#a65e55':'#557765'}">剩餘 ${remain}</strong></span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="record-meta">${days.map((d,k)=>`${fmtDate(d)}：庫存 ${i.daily[k]} ／ 剩餘 ${i.daily[k]-dayUsed(i.id,d)}`).join("<br>")}</div><div class="item-actions"><button class="mini" onclick="editItem('${i.id}')">修改庫存</button><button class="mini" onclick="deleteItem('${i.id}')">刪除</button></div></div>`;
+ }).join(''):'<div class="empty">還沒有應援物品項，先新增吧！</div>';
+ refreshOptions();
+}
+function refreshOptions(){const sel=$('itemSelect'),prev=sel.value,d=$('day').value,k=days.indexOf(d);sel.innerHTML='<option value="">請選擇我提供的應援</option>'+data.items.map(i=>`<option value="${esc(i.id)}">${esc(i.name)}（當日剩餘 ${Number(i.daily[k])-dayUsed(i.id,d,$('editId').value)}）</option>`).join('');sel.value=prev;}
+$('day').addEventListener('change',refreshOptions);
+function safeUrl(v){try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
+function updateLink(){const u=safeUrl($('profile').value);$('profilePreview').hidden=!u;$('profilePreview').href=u||'#'}
+$('profile').addEventListener('input',updateLink);
+let photoData='',photoBusy=false,photoVersion=0;
+function showPhoto(){ $('photoPreview').hidden=!photoData;$('removePhoto').hidden=!photoData;if(photoData)$('photoPreview').src=photoData;else $('photoPreview').removeAttribute('src'); }
+$('removePhoto').onclick=()=>{photoVersion++;photoBusy=false;photoData='';$('photo').value='';showPhoto()};
+$('photo').onchange=async()=>{const f=$('photo').files[0];if(!f)return;const version=++photoVersion;photoBusy=true;try{const img=new Image();const url=URL.createObjectURL(f);try{img.src=url;await img.decode();const scale=Math.min(1,900/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);if(version===photoVersion){photoData=c.toDataURL('image/jpeg',.65);showPhoto()}}finally{URL.revokeObjectURL(url)}}catch(e){toast('照片讀取失敗，請改用 JPG 或 PNG')}finally{if(version===photoVersion)photoBusy=false}};
+function renderReceived(){
+ const summary={};
+ data.records.forEach(r=>{
+  const name=(r.receiveName||'').trim(); if(!name||Number(r.receiveQty)<=0)return;
+  if(!summary[name])summary[name]={planned:0,got:0};
+  summary[name].planned+=Number(r.receiveQty);
+  if(r.done)summary[name].got+=Number(r.receiveQty);
+ });
+ const entries=Object.entries(summary);
+ $('receivedSummary').innerHTML=entries.length?entries.map(([name,v])=>`<div class="item"><div class="item-top"><span class="item-name">${esc(name)}</span><span class="item-numbers">預計收到 ${v.planned}　<strong style="color:#557765">已收到 ${v.got}</strong>　尚未收到 ${v.planned-v.got}</span></div><div class="bar"><i style="width:${v.planned?Math.min(100,v.got/v.planned*100):0}%"></i></div></div>`).join(''):'<div class="empty">尚未登記收到的應援物。新增交換紀錄時填寫「對方提供的應援物」，這裡就會自動整理。</div>';
+}
+function renderRecords(){
+ const q=$('search').value.trim().toLowerCase(),sf=$('statusFilter').value;
+ let arr=data.records.filter(r=>(activeDay==='all'||r.day===activeDay)&&(sf==='all'||(sf==='done'?r.done:!r.done))&&[r.person,r.note,data.items.find(i=>i.id===r.itemId)?.name,r.receiveName].join(' ').toLowerCase().includes(q));
+ arr.sort((a,b)=>a.day.localeCompare(b.day));
+ $('recordCount').textContent=`顯示 ${arr.length} 筆／共 ${data.records.length} 筆紀錄`;
+ $('records').innerHTML=arr.length?arr.map(r=>{
+  const item=data.items.find(i=>i.id===r.itemId);
+  return `<article class="record"><div class="record-top"><div><div class="person">${esc(r.person)}</div><div class="date">${fmtDate(r.day)}</div></div><span class="status ${r.done?'done':''}">${r.done?'已完成':'待交換'}</span></div><div class="record-meta">我提供：<strong>${esc(item?.name||'已刪除品項')}</strong> × ${r.qty}<br>對方提供：<strong>${esc(r.receiveName||'未填寫')}</strong> × ${Number(r.receiveQty||0)}${r.note?`<br>備註：${esc(r.note)}`:''}</div>${r.photo&&/^data:image\/jpeg;base64,/.test(r.photo)?`<img src="${esc(r.photo)}" alt="應援物照片" style="max-width:100%;max-height:240px;object-fit:contain;border-radius:10px">`:""}<div class="record-actions">${safeUrl(r.profile)?`<a class="link" href="${esc(safeUrl(r.profile))}" target="_blank" rel="noopener">開啟對方主頁 ↗</a>`:''}<span style="flex:1"></span><button class="mini" onclick="toggleDone('${r.id}')">${r.done?'改為待交換':'標記已交換'}</button><button class="mini" onclick="editRecord('${r.id}')">編輯</button><button class="mini" onclick="deleteRecord('${r.id}')">刪除</button></div></article>`;
+ }).join(''):'<div class="empty">沒有符合條件的交換紀錄。</div>';
+}
+function render(){totals();renderItems();renderReceived();renderRecords()}
+function addItem(){ $('itemForm').reset();$('itemEdit').value='';$('itemName').focus(); }
+function editItem(id){const i=data.items.find(x=>x.id===id);if(!i)return;$('itemEdit').value=id;$('itemName').value=i.name;i.daily.forEach((v,k)=>$('stock'+k).value=v);$('itemForm').scrollIntoView({behavior:'smooth'});}
+$('resetItem').onclick=addItem;
+function storeItem(){try{const id=$('itemEdit').value,name=$('itemName').value.trim(),daily=days.map((d,k)=>Number($('stock'+k).value));if(!name||daily.some((v,k)=>!Number.isInteger(v)||v<dayUsed(id,days[k]))){$('itemMessage').textContent='請輸入名稱及有效庫存，不可低於當日已安排數量';return;}const item={id:id||uid(),name,daily,qty:daily.reduce((a,b)=>a+b,0)};if(id)data.items[data.items.findIndex(i=>i.id===id)]=item;else data.items.push(item);save();render();addItem();$('itemMessage').textContent='已新增／更新 '+name+'，總庫存 '+item.qty+' 個。'+(persistent?'':' 注意：此瀏覽器禁止永久儲存，重新開啟可能遺失資料。');toast('應援物已儲存');}catch(err){$('itemMessage').textContent='儲存失敗：'+err.message;}}
+$('saveItemBtn').onclick=storeItem; $('itemForm').onsubmit=e=>{e.preventDefault();storeItem();};
+function deleteItem(id){if(data.records.some(r=>r.itemId===id)){toast('此品項仍有交換紀錄，請先刪除或修改紀錄');return}if(confirm('確定刪除此應援品項？')){data.items=data.items.filter(i=>i.id!==id);save();render()}}
+function resetForm(){ $('exchangeForm').reset();photoVersion++;photoBusy=false;photoData='';showPhoto();updateLink();$('editId').value='';$('receiveQty').value=0;$('formTitle').textContent='新增交換紀錄';$('saveBtn').textContent='儲存交換紀錄';$('cancelEdit').hidden=true;refreshOptions(); }
+$('exchangeForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ if(photoBusy){toast('照片處理中，請稍候');return} if($('profile').value.trim()&&!safeUrl($('profile').value)){toast('請輸入有效的 http 或 https 連結');return}
+ const id=$('editId').value,itemId=$('itemSelect').value,qty=Number($('qty').value),item=data.items.find(i=>i.id===itemId);
+ if(!item){toast('請先選擇我提供的應援');return}
+ if(!Number.isInteger(qty)||qty<1){toast('提供數量需為正整數');return}
+ const receiveQty=Number($('receiveQty').value||0);
+ if(!Number.isInteger(receiveQty)||receiveQty<0){toast('對方提供的數量需為 0 或正整數');return}
+ const old=id?data.records.find(r=>r.id===id):null;
+ const used=dayUsed(itemId,$('day').value,id); const limit=item.daily[days.indexOf($('day').value)];
+ if(used+qty>limit){toast(`當日庫存不足！目前可安排 ${limit-used} 個`);return}
+ const rec={id:id||uid(),person:$('person').value.trim(),day:$('day').value,itemId,qty,receiveName:$('receiveName').value.trim(),receiveQty,profile:safeUrl($('profile').value.trim()),photo:photoData,note:$('note').value.trim(),done:$('isDone').checked};
+ if(old)data.records[data.records.findIndex(r=>r.id===id)]=rec;else data.records.push(rec);
+ save();resetForm();render();toast(persistent?(old?'交換紀錄已更新':'已新增交換紀錄'):'瀏覽器儲存失敗，請勿關閉網頁');
+});
+function editRecord(id){
+ const r=data.records.find(x=>x.id===id);if(!r)return;
+ $('editId').value=r.id;$('person').value=r.person;$('day').value=r.day;refreshOptions();$('itemSelect').value=r.itemId;$('qty').value=r.qty;$('receiveName').value=r.receiveName||'';$('receiveQty').value=Number(r.receiveQty||0);$('profile').value=r.profile||'';updateLink();photoVersion++;photoBusy=false;photoData=r.photo||'';$('photo').value='';showPhoto();$('note').value=r.note||'';$('isDone').checked=r.done;
+ $('formTitle').textContent='編輯交換紀錄';$('saveBtn').textContent='儲存修改';$('cancelEdit').hidden=false;
+ $('exchangeForm').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function toggleDone(id){const r=data.records.find(x=>x.id===id);r.done=!r.done;save();render();toast(r.done?'已標記為完成交換':'已改回待交換')}
+function deleteRecord(id){if(confirm('確定刪除這筆交換紀錄？我的應援預留數量會同步釋出。')){data.records=data.records.filter(r=>r.id!==id);save();render();toast('紀錄已刪除')}}
+$('cancelEdit').onclick=resetForm;$('addItemBtn').onclick=addItem;$('search').oninput=renderRecords;$('statusFilter').onchange=renderRecords;
+document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-day]').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeDay=b.dataset.day;renderRecords()});
+$('exportBtn').onclick=()=>{
+ const rows=[['日期','交換對象','我提供的應援','提供數量','對方提供的應援','收到數量','對方主頁','狀態','備註'],...data.records.map(r=>[fmtDate(r.day),r.person,data.items.find(i=>i.id===r.itemId)?.name||'',r.qty,r.receiveName||'',r.receiveQty||0,r.profile,r.done?'已完成':'待交換',r.note])];
+ const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='JxJ_Taipei_應援交換紀錄.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);toast('CSV 已匯出');
+};
+render();
+$('backup').onclick=()=>{const a=document.createElement('a');const u=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.href=u;a.download='JxJ_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)};
+$('restore').onchange=async()=>{try{const f=$('restore').files[0];if(!f)return;const x=JSON.parse(await f.text());if(!Array.isArray(x.items)||!Array.isArray(x.records)||!x.items.every(i=>typeof i.name==='string'&&/^[a-z0-9-]+$/i.test(i.id)&&Array.isArray(i.daily)&&i.daily.length===3&&i.daily.every(n=>Number.isInteger(n)&&n>=0))||!x.records.every(r=>/^[a-z0-9-]+$/i.test(r.id)&&x.items.some(i=>i.id===r.itemId)&&days.includes(r.day)&&Number.isInteger(r.qty)&&r.qty>0))throw Error();if(!confirm('匯入將取代目前資料，確定？'))return;const old=data;data=x;save();if(!persistent){data=old;throw Error()}resetForm();render();toast('備份已還原')}catch(e){alert('匯入失敗，請確認備份格式及儲存空間')}finally{$('restore').value=''}};
+if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
