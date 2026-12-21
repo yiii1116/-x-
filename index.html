@@ -30,26 +30,50 @@ body{overflow-wrap:anywhere}.record{gap:12px}.record-top .person{font-size:16px}
 /* Mobile-first app layout */
 .wrap{max-width:1060px;padding:24px 22px 36px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .hero{align-items:center;gap:18px;margin:0 0 18px}.event-heading{min-width:0}.hero h1{font-size:clamp(25px,4vw,37px);line-height:1.18;letter-spacing:0;margin:0 0 9px;overflow-wrap:normal}.event-date{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.06em}
-.settings-btn{flex:none;white-space:nowrap;display:flex;align-items:center;gap:5px;padding:10px 13px}.settings-btn span{font-size:17px}
 .page-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 20px;background:#e8def5;padding:5px;border-radius:15px}.page-tabs .tab{font-weight:700;border:0;border-radius:11px;background:transparent;padding:13px 8px;min-height:44px;color:#70558f}.page-tabs .tab.active{color:white;background:var(--accent)}
 .page-view{flex:1}.footer{margin-top:auto;padding:23px 0 0}.panel{background:var(--paper)}.panel-head{align-items:center}.head-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}.primary-action{font-weight:700;min-height:43px}.empty-card{border:1px solid #e2d8ee;background:var(--paper);border-radius:22px;box-shadow:var(--shadow);padding:36px 24px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}.empty-card.embedded{box-shadow:none;background:#f8f4fc;border-color:#e6daef}.empty-icon{display:grid;place-items:center;width:66px;height:66px;border-radius:21px;background:#ebe2f6;color:#8366a6;font-size:30px}.exchange-icon{font-size:38px;line-height:1}.empty-card p,.empty-card h3{margin:0}.empty-card h3{font-size:20px}.empty-card p{line-height:1.65;color:var(--muted);font-size:14px;max-width:320px}.empty-card p.empty-main{color:var(--ink);font-size:16px;font-weight:600}.empty-card .hint{font-size:12px}.empty-card .btn{margin-top:2px}.date-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.date-tabs .tab{padding:10px 4px;border-radius:10px;font-size:13px;white-space:nowrap}
-.editor-dialog{border:1px solid var(--line);border-radius:20px;padding:0;width:min(92vw,640px);max-width:100%;max-height:90vh;max-height:90dvh;background:var(--paper);color:var(--ink);overflow:hidden;box-shadow:0 28px 75px rgba(49,32,72,.23)}
-.editor-dialog[open]{display:flex;flex-direction:column}.editor-dialog::backdrop{background:rgba(42,29,61,.46)}
-.editor-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;background:#eee7f6;border-bottom:1px solid var(--line);flex:none}.editor-head h2{font-size:18px;margin:0}.editor-head button{height:36px;min-width:36px}
-.editor-dialog form{display:flex;flex-direction:column;gap:0;min-height:0;flex:1;overflow:hidden}.editor-body{padding:18px 20px;overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0}.editor-body .checkline{margin-top:16px}.editor-footer{flex:none;padding:12px 20px 16px;border-top:1px solid var(--line);background:var(--paper)}.editor-footer .toolbar{display:grid;grid-template-columns:2fr 1fr;gap:10px}.editor-footer .btn{min-height:45px;font-size:15px}.editor-message:empty{display:none}.editor-message{font-size:13px;color:var(--red);line-height:1.5;margin:0 0 8px;max-height:76px;overflow:auto}
-.settings-body{padding:18px 20px;overflow:auto;overscroll-behavior:contain}.settings-body h3{font-size:16px;margin:0 0 8px}.settings-body .hint{line-height:1.6}.settings-divider{height:1px;background:var(--line);margin:20px 0}.settings-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.settings-actions .btn{min-height:43px}.settings-body .toolbar{gap:9px}
+/* Header actions are always directly available. */
+.hero{align-items:flex-start}
+.header-tools{min-width:260px;max-width:340px;flex:none;text-align:right}
+.header-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.header-actions .btn{min-height:39px;white-space:nowrap;padding:8px 9px;font-size:13px}
+.header-tools .hint{font-size:11px;line-height:1.45;margin:5px 0 0}
+.header-tools #updateStatus:empty{display:none}
+/* Explicit overlay, without relying on native dialog rendering for editable forms. */
+.editor-overlay{position:fixed;top:var(--editor-top,0px);left:0;right:0;height:var(--editor-height,100%);height:var(--editor-height,100dvh);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(42,29,61,.46)}
+.editor-dialog{width:100%;max-width:640px;max-height:100%;min-height:0;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-shadow:0 28px 75px rgba(49,32,72,.23)}
+.editor-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;background:#eee7f6;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}.editor-head h2{font-size:18px;margin:0}.editor-head button{height:36px;min-width:36px}
+.editor-dialog form{display:block;margin:0;padding:0}.editor-body{padding:18px 20px;display:block}.editor-body .checkline{margin-top:16px}.editor-footer{padding:12px 20px 16px;border-top:1px solid var(--line);background:var(--paper)}.editor-footer .toolbar{display:grid;grid-template-columns:2fr 1fr;gap:10px}.editor-footer .btn{min-height:45px;font-size:15px}.editor-message:empty{display:none}.editor-message{font-size:13px;color:var(--red);line-height:1.5;margin:0 0 8px}
+body.editor-open{overflow:hidden}
 body:has(dialog[open]){overflow:hidden}
-@media(max-width:760px){.wrap{padding:20px 14px 26px}.hero{align-items:flex-start;flex-direction:row;gap:10px}.hero h1{font-size:clamp(23px,6.3vw,30px)}.settings-btn{padding:9px;min-height:42px}.page-tabs{margin-bottom:15px}.panel{padding:15px}.empty-card{padding:30px 18px}.editor-dialog{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:100%;max-height:92vh;max-height:92dvh;border-radius:22px 22px 0 0;border-bottom:0}.editor-head{padding:12px 16px}.editor-body{padding:15px 16px}.editor-footer{padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}.settings-body{padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}.editor-dialog input:not([type=checkbox]),.editor-dialog select,.editor-dialog textarea{font-size:16px}.editor-dialog input[type=checkbox]{flex:none}.head-actions .btn{font-size:12px;padding:9px 10px}.stats{margin-bottom:15px}.stat{padding:12px}.date-tabs .tab{font-size:12px}.empty-card .btn{min-height:45px}}
+@media(max-width:760px){
+.wrap{padding:20px 14px 26px}.hero{flex-direction:column;align-items:stretch;gap:12px}.hero h1{font-size:clamp(23px,6.3vw,30px)}
+.header-tools{min-width:0;max-width:100%;align-self:flex-end}.header-actions .btn{min-height:40px;padding:9px 12px}
+.page-tabs{margin-bottom:15px}.panel{padding:15px}.empty-card{padding:30px 18px}
+.editor-overlay{align-items:flex-end;padding:10px 0 0}.editor-dialog{width:100%;max-width:none;border-radius:22px 22px 0 0;border-bottom:0;max-height:100%}
+.editor-head{padding:12px 16px}.editor-body{padding:15px 16px}.editor-footer{padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}.editor-dialog input:not([type=checkbox]),.editor-dialog select,.editor-dialog textarea{font-size:16px}.editor-dialog input[type=checkbox]{flex:none}
+.head-actions .btn{font-size:12px;padding:9px 10px}.stats{margin-bottom:15px}.stat{padding:12px}.date-tabs .tab{font-size:12px}.empty-card .btn{min-height:45px}
+}
 @media(max-width:360px){.hero h1{font-size:21px}.panel{padding:12px}.exchange-head{align-items:flex-start;flex-wrap:wrap}.date-tabs .tab{font-size:11px}.page-tabs .tab{font-size:13px}.editor-footer .btn{font-size:14px}}
 </style>
-<meta name="jxj-version" content="2.1.0">
+<meta name="jxj-version" content="2.1.1">
 </head>
 <body>
 <dialog id="introDialog" aria-labelledby="introTitle"><div class="intro-head"><h2 id="introTitle">📢 使用前小提醒</h2><button type="button" class="intro-close" id="introClose" aria-label="關閉">×</button></div><div class="intro-body"><p>歡迎使用 JxJ 應援交換管理工具 ♡</p><strong>01｜資料儲存與使用方式</strong><p>網頁版與主畫面 App 的資料各自獨立，不同裝置及瀏覽器的資料不會自動同步。建議先將網頁加入主畫面，再開始登記應援交換紀錄，並固定使用同一個入口，避免使用無痕模式。</p><strong>02｜記得定期備份資料</strong><p>所有紀錄皆儲存在自己的裝置中，清除瀏覽器資料或移除 App 都可能導致紀錄遺失。建議定期使用「完整備份 JSON」，CSV 則可作為交換清單留存。匯入 JSON 會取代目前資料，操作前請先備份。</p><strong>03｜每日庫存獨立計算</strong><p>新增交換紀錄後，系統會自動預留當日應援物數量。前一天剩餘的庫存不會自動轉入隔天，請自行調整。</p><strong>04｜演唱會現場使用</strong><p>建議事先開啟網頁，確認資料已儲存並提前測試離線功能，避免現場網路壅塞影響使用。</p><strong>05｜關於這個小工具</strong><p>本工具為個人製作的非官方應援交換管理工具，功能仍有進步空間，還請各位克拉多多見諒 &gt;&lt;</p><p>有需要改進的地方歡迎提出!!</p><p class="wish">希望大家都能順利交換到喜歡的應援物，留下美好的 JxJ 台北場回憶！🐰🦌</p></div><div class="intro-foot"><button type="button" class="btn" id="introOkay">我知道了 ♡</button></div></dialog>
-<div class="wrap">
+<div class="wrap" id="appWrap">
 <header class="hero">
  <div class="event-heading"><h1>ᴊxᴊ ᴊᴏᴜʀɴᴇʏ ɪɴᴛᴏ [ᴅʀᴇᴀᴍɪɴɢ] - ᴛᴀɪᴘᴇɪ</h1><div class="event-date">2027.01.08 — 01.10</div></div>
- <button type="button" class="btn ghost settings-btn" id="settingsOpen"><span aria-hidden="true">⚙</span> 設定</button>
+ <div class="header-tools" aria-label="資料備份與網頁工具">
+  <div class="header-actions">
+   <button type="button" class="btn ghost" id="introOpen">使用說明</button>
+   <button type="button" class="btn ghost" id="checkUpdate">檢查網頁更新</button>
+   <button type="button" class="btn secondary" id="backup">完整備份 JSON</button>
+   <button type="button" class="btn ghost" id="restoreButton">匯入備份</button>
+   <input type="file" id="restore" accept=".json,application/json" hidden>
+  </div>
+  <div id="updateStatus" role="status" aria-live="polite" class="hint"></div>
+  <p class="hint backup-time" id="backupTime">尚未匯出完整備份</p>
+ </div>
 </header>
 <div class="tabs page-tabs" role="tablist" aria-label="應援頁面">
  <button type="button" class="tab active" data-page="mine" role="tab" aria-selected="true" aria-controls="page-mine">我的應援物統計</button>
@@ -86,10 +110,10 @@ body:has(dialog[open]){overflow:hidden}
   <div id="records" class="records"></div>
  </section>
 </section>
-<div class="footer">ᴊxᴊ ᴊᴏᴜʀɴᴇʏ ɪɴᴛᴏ [ᴅʀᴇᴀᴍɪɴɢ] - ᴛᴀɪᴘᴇɪ · v2.1.0</div>
+<div class="footer">ᴊxᴊ ᴊᴏᴜʀɴᴇʏ ɪɴᴛᴏ [ᴅʀᴇᴀᴍɪɴɢ] - ᴛᴀɪᴘᴇɪ · v2.1.1</div>
 </div>
-<dialog class="editor-dialog" id="itemDialog" aria-labelledby="inventoryHeading"><header class="editor-head"><h2 id="inventoryHeading">建立應援物</h2><button type="button" class="intro-close" aria-label="關閉應援物表單" id="closeItemDialog" autofocus>×</button></header><form id="itemForm"><input type="hidden" id="itemEdit"><div class="editor-body"><div class="fields"><div class="field full"><label for="itemName">應援物名稱</label><input id="itemName" required placeholder="例如：飲料杯袋"></div><div class="field"><label for="stock0">1/8 庫存</label><input id="stock0" type="number" min="0" step="1" required value="0"></div><div class="field"><label for="stock1">1/9 庫存</label><input id="stock1" type="number" min="0" step="1" required value="0"></div><div class="field"><label for="stock2">1/10 庫存</label><input id="stock2" type="number" min="0" step="1" required value="0"></div></div></div><div class="editor-footer"><div id="itemMessage" class="editor-message" role="status"></div><div class="toolbar"><button class="btn" type="button" id="saveItemBtn">儲存應援物</button><button class="btn ghost" type="button" id="resetItem">取消</button></div></div></form></dialog>
-<dialog class="editor-dialog" id="exchangeDialog" aria-labelledby="formTitle"><header class="editor-head"><h2 id="formTitle">新增交換紀錄</h2><button type="button" class="intro-close" aria-label="關閉交換紀錄表單" id="closeExchangeDialog" autofocus>×</button></header><form id="exchangeForm">
+<div class="editor-overlay" id="itemDialog" role="dialog" aria-modal="true" aria-labelledby="inventoryHeading" hidden><div class="editor-dialog"><header class="editor-head"><h2 id="inventoryHeading">建立應援物</h2><button type="button" class="intro-close" aria-label="關閉應援物表單" id="closeItemDialog">×</button></header><form id="itemForm"><input type="hidden" id="itemEdit"><div class="editor-body"><div class="fields"><div class="field full"><label for="itemName">應援物名稱</label><input id="itemName" required placeholder="例如：飲料杯袋"></div><div class="field"><label for="stock0">1/8 庫存</label><input id="stock0" type="number" min="0" step="1" required value="0"></div><div class="field"><label for="stock1">1/9 庫存</label><input id="stock1" type="number" min="0" step="1" required value="0"></div><div class="field"><label for="stock2">1/10 庫存</label><input id="stock2" type="number" min="0" step="1" required value="0"></div></div></div><div class="editor-footer"><div id="itemMessage" class="editor-message" role="status"></div><div class="toolbar"><button class="btn" type="button" id="saveItemBtn">儲存應援物</button><button class="btn ghost" type="button" id="resetItem">取消</button></div></div></form></div></div>
+<div class="editor-overlay" id="exchangeDialog" role="dialog" aria-modal="true" aria-labelledby="formTitle" hidden><div class="editor-dialog"><header class="editor-head"><h2 id="formTitle">新增交換紀錄</h2><button type="button" class="intro-close" aria-label="關閉交換紀錄表單" id="closeExchangeDialog">×</button></header><form id="exchangeForm">
    <input type="hidden" id="editId">
    <div class="editor-body"><div class="fields">
     <div class="field"><label for="person">對方暱稱/帳號 *</label><input id="person" required placeholder="例如：尹淨漢"><div id="duplicateHint" class="hint duplicate" role="status" hidden></div></div>
@@ -102,8 +126,7 @@ body:has(dialog[open]){overflow:hidden}
    </div>
    <label class="checkline"><input type="checkbox" id="isDone"> 已經完成交換</label>
    </div><div class="editor-footer"><div class="editor-message" id="exchangeMessage" role="status"></div><div class="toolbar"><button class="btn" type="submit" id="saveBtn">儲存交換紀錄</button><button class="btn ghost" type="button" id="cancelEdit">取消</button></div>
-  </div></form></dialog>
-<dialog class="editor-dialog settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle"><header class="editor-head"><h2 id="settingsTitle">設定</h2><button type="button" class="intro-close" id="settingsClose" aria-label="關閉設定" autofocus>×</button></header><div class="settings-body"><h3>資料備份</h3><p class="hint">資料儲存在目前使用的瀏覽器或主畫面 App，請定期匯出完整備份。</p><div class="toolbar"><button class="btn secondary" id="backup">完整備份 JSON</button><label class="btn ghost">匯入備份<input type="file" id="restore" accept=".json,application/json" hidden></label></div><p class="hint backup-time" id="backupTime">尚未匯出備份</p><div class="settings-divider"></div><h3>使用與更新</h3><div class="settings-actions"><button type="button" class="btn ghost" id="introOpen">使用說明</button><button type="button" class="btn ghost" id="checkUpdate">檢查網頁更新</button></div><div id="updateStatus" role="status" aria-live="polite" class="hint"></div><p class="hint">目前版本 v2.1.0</p></div></dialog>
+  </div></form></div></div>
 <dialog id="photoDialog" aria-labelledby="photoTitle"><div class="photo-toolbar"><strong id="photoTitle">應援物照片</strong><button type="button" class="btn ghost" id="closePhoto">關閉</button></div><img id="largePhoto" alt="應援物放大照片"></dialog><div class="toast" id="toast"></div>
 <script>
 const KEY='jxj_exchange_2027_v1';
@@ -122,7 +145,7 @@ const dayUsed=(id,d,except='')=>data.records.filter(r=>r.day===d&&r.id!==except)
 data.items.forEach(i=>{if(!i.daily){i.daily=days.map(d=>dayUsed(i.id,d));i.daily[0]+=Math.max(0,Number(i.qty)-i.daily.reduce((a,b)=>a+b,0));}});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmtDate=d=>({'2027-01-08':'1/8（五）','2027-01-09':'1/9（六）','2027-01-10':'1/10（日）'}[d]||d);
-function toast(msg){if($('exchangeDialog').open){$('exchangeMessage').textContent=msg;return}if($('itemDialog').open){$('itemMessage').textContent=msg;return}$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
+function toast(msg){if(!$('exchangeDialog').hidden){$('exchangeMessage').textContent=msg;return}if(!$('itemDialog').hidden){$('itemMessage').textContent=msg;return}$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),1800)}
 function showPage(page){
  document.querySelectorAll('.page-view').forEach(v=>v.hidden=true);
  $('page-'+page).hidden=false;
@@ -195,14 +218,41 @@ $('records').addEventListener('click',e=>{const b=e.target.closest('[data-action
 document.querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>{activeStatus=b.dataset.status;renderRecords()});
 $('clearSearch').onclick=()=>{$('search').value='';renderRecords();$('search').focus()};
 function render(){totals();renderItems();renderRecords()}
-function openDialog(id){const d=$(id);if(!d.open)d.showModal()}
-function closeDialog(id){const d=$(id);if(d.open)d.close()}
+let activeEditor=null,editorReturnFocus=null;
+function syncEditorViewport(){
+ if(!activeEditor)return;const el=$(activeEditor),v=window.visualViewport;
+ if(v){el.style.setProperty('--editor-height',v.height+'px');el.style.setProperty('--editor-top',v.offsetTop+'px')}
+}
+function openDialog(id){
+ const el=$(id);if(!el.hidden)return;
+ if(activeEditor)closeDialog(activeEditor);
+ editorReturnFocus=document.activeElement;activeEditor=id;el.hidden=false;
+ el.querySelector('.editor-dialog').scrollTop=0;
+ document.body.classList.add('editor-open');$('appWrap').inert=true;syncEditorViewport();
+ $(id==='itemDialog'?'closeItemDialog':'closeExchangeDialog').focus({preventScroll:true});
+}
+function closeDialog(id){
+ const el=$(id);if(el.hidden)return;el.hidden=true;activeEditor=null;
+ document.body.classList.remove('editor-open');$('appWrap').inert=false;
+ if(editorReturnFocus&&editorReturnFocus.isConnected)editorReturnFocus.focus({preventScroll:true});editorReturnFocus=null;
+}
+if(window.visualViewport){window.visualViewport.addEventListener('resize',syncEditorViewport);window.visualViewport.addEventListener('scroll',syncEditorViewport)}
+function editorKeys(e){
+ if(e.key==='Escape'){e.preventDefault();if(activeEditor==='itemDialog')cancelItem();else if(activeEditor==='exchangeDialog')cancelExchange();return}
+ if(e.key!=='Tab')return;
+ const controls=Array.from(e.currentTarget.querySelectorAll('button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),a[href]')).filter(el=>el.getClientRects().length);
+ const first=controls[0],last=controls[controls.length-1];
+ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}
+}
+$('itemDialog').addEventListener('keydown',editorKeys);$('exchangeDialog').addEventListener('keydown',editorKeys);
+function clearItemFields(){ $('itemName').value='';$('itemEdit').value='';days.forEach((d,k)=>{$('stock'+k).value='0'}); }
+
 function itemMode(editing){$('inventoryHeading').textContent=editing?'修改應援物庫存':'建立應援物';$('saveItemBtn').textContent=editing?'儲存修改':'儲存應援物';$('resetItem').textContent='取消'}
-function addItem(){ $('itemForm').reset();$('itemEdit').value='';itemMode(false);$('itemMessage').textContent='';openDialog('itemDialog') }
-function editItem(id){const i=data.items.find(x=>String(x.id)===String(id));if(!i)return;$('itemForm').reset();$('itemEdit').value=i.id;$('itemName').value=i.name;days.forEach((d,k)=>{$('stock'+k).value=i.daily[k]??0});itemMode(true);$('itemMessage').textContent='';openDialog('itemDialog')}
-function cancelItem(){closeDialog('itemDialog');$('itemForm').reset();$('itemEdit').value='';$('itemMessage').textContent=''}
+function addItem(){ clearItemFields();$('itemEdit').value='';itemMode(false);$('itemMessage').textContent='';openDialog('itemDialog') }
+function editItem(id){const i=data.items.find(x=>String(x.id)===String(id));if(!i)return;clearItemFields();$('itemEdit').value=i.id;$('itemName').value=i.name;days.forEach((d,k)=>{$('stock'+k).value=i.daily[k]??0});itemMode(true);$('itemMessage').textContent='';openDialog('itemDialog')}
+function cancelItem(){closeDialog('itemDialog');clearItemFields();$('itemEdit').value='';$('itemMessage').textContent=''}
 $('createFirstItem').onclick=addItem;$('createItem').onclick=addItem;$('resetItem').onclick=cancelItem;$('closeItemDialog').onclick=cancelItem;
-$('itemDialog').addEventListener('cancel',e=>{e.preventDefault();cancelItem()});
+
 function storeItem(){try{
  const id=$('itemEdit').value,name=$('itemName').value.trim(),daily=days.map((d,k)=>Number($('stock'+k).value));
  if(!name||daily.some((v,k)=>!Number.isInteger(v)||v<dayUsed(id,days[k]))){$('itemMessage').textContent='請輸入名稱及有效庫存，不可低於當日已安排數量';return}
@@ -217,7 +267,7 @@ function resetForm(){ $('exchangeForm').reset();photoVersion++;photoBusy=false;p
 function startExchange(){if(!data.items.length){showPage('mine');return}resetForm();if(activeDay!=='all'){$('day').value=activeDay;refreshOptions()}openDialog('exchangeDialog')}
 function cancelExchange(){closeDialog('exchangeDialog');resetForm()}
 $('createFirstExchange').onclick=startExchange;$('createExchange').onclick=startExchange;$('closeExchangeDialog').onclick=cancelExchange;
-$('exchangeDialog').addEventListener('cancel',e=>{e.preventDefault();cancelExchange()});
+
 $('exchangeForm').addEventListener('submit',e=>{
  e.preventDefault();$('exchangeMessage').textContent='';
  if(photoBusy){toast('照片處理中，請稍候');return} if($('profile').value.trim()&&!safeUrl($('profile').value)){toast('請輸入有效的 http 或 https 連結');return}
@@ -252,12 +302,12 @@ $('exportBtn').onclick=()=>{
 render();
 function showBackupTime(){let t='';try{t=localStorage.getItem('jxj_last_backup_v1')||''}catch(e){}$('backupTime').textContent=t?'上次啟動完整備份：'+new Date(t).toLocaleString('zh-TW',{hour12:false})+'（請確認檔案已下載）':'尚未匯出完整備份'}
 showBackupTime();$('backup').onclick=()=>{const a=document.createElement('a');const u=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.href=u;a.download='JxJ_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);try{localStorage.setItem('jxj_last_backup_v1',new Date().toISOString())}catch(e){}showBackupTime()};
-$('restore').onchange=async()=>{try{const f=$('restore').files[0];if(!f)return;const x=JSON.parse(await f.text());if(!Array.isArray(x.items)||!Array.isArray(x.records)||!x.items.every(i=>typeof i.name==='string'&&/^[a-z0-9-]+$/i.test(i.id)&&Array.isArray(i.daily)&&i.daily.length===3&&i.daily.every(n=>Number.isInteger(n)&&n>=0))||!x.records.every(r=>/^[a-z0-9-]+$/i.test(r.id)&&days.includes(r.day)&&offers(r).length>0&&offers(r).every(o=>x.items.some(i=>i.id===o.itemId)&&Number.isInteger(o.qty)&&o.qty>0)))throw Error();if(!confirm('匯入將取代目前資料，確定？'))return;const old=data;data=x;save();if(!persistent){data=old;throw Error()}resetForm();render();closeDialog('settingsDialog');toast('備份已還原')}catch(e){alert('匯入失敗，請確認備份格式及儲存空間')}finally{$('restore').value=''}};
-$('settingsOpen').onclick=()=>openDialog('settingsDialog');$('settingsClose').onclick=()=>closeDialog('settingsDialog');
+$('restore').onchange=async()=>{try{const f=$('restore').files[0];if(!f)return;const x=JSON.parse(await f.text());if(!Array.isArray(x.items)||!Array.isArray(x.records)||!x.items.every(i=>typeof i.name==='string'&&/^[a-z0-9-]+$/i.test(i.id)&&Array.isArray(i.daily)&&i.daily.length===3&&i.daily.every(n=>Number.isInteger(n)&&n>=0))||!x.records.every(r=>/^[a-z0-9-]+$/i.test(r.id)&&days.includes(r.day)&&offers(r).length>0&&offers(r).every(o=>x.items.some(i=>i.id===o.itemId)&&Number.isInteger(o.qty)&&o.qty>0)))throw Error();if(!confirm('匯入將取代目前資料，確定？'))return;const old=data;data=x;save();if(!persistent){data=old;throw Error()}resetForm();render();toast('備份已還原')}catch(e){alert('匯入失敗，請確認備份格式及儲存空間')}finally{$('restore').value=''}};
+$('restoreButton').onclick=()=>$('restore').click();
 if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 </script>
 <script>
-(()=>{const d=document.getElementById('introDialog'), k='jxj_intro_seen_v1';function open(){if(!d.open)d.showModal()}function close(){try{localStorage.setItem(k,'1')}catch(e){}d.close()}document.getElementById('introOpen').onclick=()=>{closeDialog('settingsDialog');open()};document.getElementById('introClose').onclick=close;document.getElementById('introOkay').onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();close()});let seen=false;try{seen=localStorage.getItem(k)==='1'}catch(e){}if(!seen)open()})();
+(()=>{const d=document.getElementById('introDialog'), k='jxj_intro_seen_v1';function open(){if(!d.open)d.showModal()}function close(){try{localStorage.setItem(k,'1')}catch(e){}d.close()}document.getElementById('introOpen').onclick=open;document.getElementById('introClose').onclick=close;document.getElementById('introOkay').onclick=close;d.addEventListener('cancel',e=>{e.preventDefault();close()});let seen=false;try{seen=localStorage.getItem(k)==='1'}catch(e){}if(!seen)open()})();
 </script><script>
-(()=>{const version='2.1.0',button=document.getElementById('checkUpdate'),status=document.getElementById('updateStatus');let ready=false;button.onclick=async()=>{if(ready){location.replace(new URL('./?v='+Date.now(),location.href).href);return;}button.disabled=true;status.textContent='正在檢查更新…';try{const url=new URL('./index.html',location.href);url.searchParams.set('check',Date.now());const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw Error('network');const doc=new DOMParser().parseFromString(await res.text(),'text/html');const latest=doc.querySelector('meta[name="jxj-version"]')?.content;if(!latest)throw Error('version');if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update();}if(latest===version){status.textContent='目前已是最新版本 v'+version;}else{ready=true;status.textContent='發現新版 v'+latest+'，請先儲存正在編輯的表單。';button.textContent='重新載入新版';}}catch(e){status.textContent='無法確認更新，請確認網路連線後再試。';}finally{button.disabled=false;}};})();
+(()=>{const version='2.1.1',button=document.getElementById('checkUpdate'),status=document.getElementById('updateStatus');let ready=false;button.onclick=async()=>{if(ready){location.replace(new URL('./?v='+Date.now(),location.href).href);return;}button.disabled=true;status.textContent='正在檢查更新…';try{const url=new URL('./index.html',location.href);url.searchParams.set('check',Date.now());const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw Error('network');const doc=new DOMParser().parseFromString(await res.text(),'text/html');const latest=doc.querySelector('meta[name="jxj-version"]')?.content;if(!latest)throw Error('version');if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update();}if(latest===version){status.textContent='目前已是最新版本 v'+version;}else{ready=true;status.textContent='發現新版 v'+latest+'，請先儲存正在編輯的表單。';button.textContent='重新載入新版';}}catch(e){status.textContent='無法確認更新，請確認網路連線後再試。';}finally{button.disabled=false;}};})();
 </script></body></html>
