@@ -60,7 +60,7 @@ body{overflow-wrap:anywhere}.record{gap:12px}.record-top .person{font-size:16px}
 .editor-dialog{width:100%;max-width:640px;max-height:100%;min-height:0;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-shadow:0 28px 75px rgba(49,32,72,.23)}
 .editor-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;background:#eee7f6;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}.editor-head h2{font-size:18px;margin:0}.editor-head button{height:36px;min-width:36px}
 .editor-dialog form{display:block;margin:0;padding:0}.editor-body{padding:18px 20px;display:block}.editor-body .checkline{margin-top:16px}.editor-footer{padding:12px 20px 16px;border-top:1px solid var(--line);background:var(--paper)}.editor-footer .toolbar{display:grid;grid-template-columns:2fr 1fr;gap:10px}.editor-footer .btn{min-height:45px;font-size:15px}.editor-message:empty{display:none}.editor-message{font-size:13px;color:var(--red);line-height:1.5;margin:0 0 8px}
-body.editor-open{overflow:hidden}
+body.editor-open{overflow:hidden}body.mobile-editor-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden;overscroll-behavior:none}
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:760px){
 .wrap{padding:20px 14px 26px}.hero{gap:5px;margin-bottom:13px}.hero h1{font-size:clamp(23px,6.3vw,30px)}
@@ -72,8 +72,32 @@ body:has(dialog[open]){overflow:hidden}
 .head-actions .btn{font-size:12px;padding:9px 10px}.stats{margin-bottom:15px}.stat{padding:12px}.date-tabs .tab{font-size:12px}.empty-card .btn{min-height:45px}
 }
 @media(max-width:360px){.hero h1{font-size:21px}.panel{padding:12px}.exchange-head{align-items:flex-start;flex-wrap:wrap}.date-tabs .tab{font-size:11px}.page-tabs .tab{font-size:13px}.editor-footer .btn{font-size:14px}}
+/* A dedicated, stable mobile editor: one scrolling area, fixed header and save bar. */
+#exchangeDialog .editor-dialog{overflow-anchor:none}
+#exchangeDialog .editor-message{overflow-wrap:anywhere}
+#exchangeDialog .offer-row{grid-template-columns:minmax(0,1fr) minmax(86px,30%);align-items:start;gap:9px}
+#exchangeDialog .offer-row .removeOffer{grid-column:1/-1;justify-self:end;min-height:34px}
+#exchangeDialog .offer-row select,#exchangeDialog .offer-row input{min-width:0}
+#exchangeDialog #photoState{margin:0;color:var(--muted);font-size:12px}
+#exchangeDialog #photoState:empty{display:none}
+#exchangeDialog #photoPreview{background:#f6f1fa}
+.record-photo{width:106px;height:106px;object-fit:contain;background:#f5f1fa}
+@media(max-width:760px){
+ #exchangeDialog{align-items:stretch;justify-content:stretch;padding:0}
+ #exchangeDialog .editor-dialog{display:flex;flex-direction:column;width:100%;height:100%;max-height:100%;max-width:none;min-height:0;border:0;border-radius:0;overflow:hidden;box-shadow:none}
+ #exchangeDialog .editor-head{flex:0 0 auto;position:static;padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:10px}
+ #exchangeDialog form{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+ #exchangeDialog .editor-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:14px 16px 20px;scroll-padding:16px;overflow-anchor:none}
+ #exchangeDialog .editor-footer{flex:0 0 auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+ #exchangeDialog .editor-body>.fields{grid-template-columns:minmax(0,1fr) minmax(90px,32%);gap:12px}
+ #exchangeDialog .editor-body>.fields>.field.full,#exchangeDialog .editor-body>.fields>.field.wide-mobile{grid-column:1/-1}
+ #exchangeDialog .editor-body input:not([type=checkbox]),#exchangeDialog .editor-body select,#exchangeDialog .editor-body textarea{font-size:16px}
+ #exchangeDialog .editor-message{max-height:52px;overflow-y:auto}
+ #exchangeDialog .editor-body label{font-size:13px}
+}
+@media(max-width:350px){#exchangeDialog .offer-row{grid-template-columns:minmax(0,1fr) 86px}#exchangeDialog .offer-row label{font-size:11px}}
 </style>
-<meta name="jxj-version" content="2.1.2">
+<meta name="jxj-version" content="2.1.3">
 </head>
 <body>
 <dialog id="introDialog" aria-labelledby="introTitle"><div class="intro-head"><h2 id="introTitle">📢 使用前小提醒</h2><button type="button" class="intro-close" id="introClose" aria-label="關閉" autofocus>×</button></div><div class="intro-body" id="introBody"><p class="help-welcome">歡迎使用 JxJ 應援交換管理工具 ♡</p><section class="help-tools" aria-labelledby="helpToolsTitle">
@@ -84,7 +108,7 @@ body:has(dialog[open]){overflow:hidden}
   <input type="file" id="restore" accept=".json,application/json" hidden>
  </div>
  <p class="hint backup-time" id="backupTime">尚未匯出完整備份</p>
- <div class="help-update"><span class="hint">目前版本 v2.1.2</span><button type="button" class="btn ghost" id="checkUpdate">檢查網頁更新</button></div>
+ <div class="help-update"><span class="hint">目前版本 v2.1.3</span><button type="button" class="btn ghost" id="checkUpdate">檢查網頁更新</button></div>
  <p id="updateStatus" role="status" aria-live="polite" class="hint"></p>
  <p id="introFeedback" role="status" aria-live="polite" class="hint"></p>
 </section><strong>01｜資料儲存與使用方式</strong><p>網頁版與主畫面 App 的資料各自獨立，不同裝置及瀏覽器的資料不會自動同步。建議先將網頁加入主畫面，再開始登記應援交換紀錄，並固定使用同一個入口，避免使用無痕模式。</p><strong>02｜記得定期備份資料</strong><p>所有紀錄皆儲存在自己的裝置中，清除瀏覽器資料或移除 App 都可能導致紀錄遺失。建議定期使用「完整備份 JSON」，CSV 則可作為交換清單留存。匯入 JSON 會取代目前資料，操作前請先備份。</p><strong>03｜每日庫存獨立計算</strong><p>新增交換紀錄後，系統會自動預留當日應援物數量。前一天剩餘的庫存不會自動轉入隔天，請自行調整。</p><strong>04｜演唱會現場使用</strong><p>建議事先開啟網頁，確認資料已儲存並提前測試離線功能，避免現場網路壅塞影響使用。</p><strong>05｜關於這個小工具</strong><p>本工具為個人製作的非官方應援交換管理工具，功能仍有進步空間，還請各位克拉多多見諒 &gt;&lt;</p><p>有需要改進的地方歡迎提出!!</p><p class="wish">希望大家都能順利交換到喜歡的應援物，留下美好的 JxJ 台北場回憶！🐰🦌</p></div><div class="intro-foot">
@@ -135,19 +159,19 @@ body:has(dialog[open]){overflow:hidden}
   <div id="records" class="records"></div>
  </section>
 </section>
-<div class="footer">ᴊxᴊ ᴊᴏᴜʀɴᴇʏ ɪɴᴛᴏ [ᴅʀᴇᴀᴍɪɴɢ] - ᴛᴀɪᴘᴇɪ · v2.1.2</div>
+<div class="footer">ᴊxᴊ ᴊᴏᴜʀɴᴇʏ ɪɴᴛᴏ [ᴅʀᴇᴀᴍɪɴɢ] - ᴛᴀɪᴘᴇɪ · v2.1.3</div>
 </div>
 <div class="editor-overlay" id="itemDialog" role="dialog" aria-modal="true" aria-labelledby="inventoryHeading" hidden><div class="editor-dialog"><header class="editor-head"><h2 id="inventoryHeading">建立應援物</h2><button type="button" class="intro-close" aria-label="關閉應援物表單" id="closeItemDialog">×</button></header><form id="itemForm"><input type="hidden" id="itemEdit"><div class="editor-body"><div class="fields"><div class="field full"><label for="itemName">應援物名稱</label><input id="itemName" required placeholder="例如：飲料杯袋"></div><div class="field"><label for="stock0">1/8 庫存</label><input id="stock0" type="number" min="0" step="1" required value="0"></div><div class="field"><label for="stock1">1/9 庫存</label><input id="stock1" type="number" min="0" step="1" required value="0"></div><div class="field"><label for="stock2">1/10 庫存</label><input id="stock2" type="number" min="0" step="1" required value="0"></div></div></div><div class="editor-footer"><div id="itemMessage" class="editor-message" role="status"></div><div class="toolbar"><button class="btn" type="button" id="saveItemBtn">儲存應援物</button><button class="btn ghost" type="button" id="resetItem">取消</button></div></div></form></div></div>
 <div class="editor-overlay" id="exchangeDialog" role="dialog" aria-modal="true" aria-labelledby="formTitle" hidden><div class="editor-dialog"><header class="editor-head"><h2 id="formTitle">新增交換紀錄</h2><button type="button" class="intro-close" aria-label="關閉交換紀錄表單" id="closeExchangeDialog">×</button></header><form id="exchangeForm">
    <input type="hidden" id="editId">
    <div class="editor-body"><div class="fields">
-    <div class="field"><label for="person">對方暱稱/帳號 *</label><input id="person" required placeholder="例如：尹淨漢"><div id="duplicateHint" class="hint duplicate" role="status" hidden></div></div>
-    <div class="field"><label for="day">交換日期 *</label><select id="day" required><option value="2027-01-08">1/8（五）</option><option value="2027-01-09">1/9（六）</option><option value="2027-01-10">1/10（日）</option></select></div>
+    <div class="field wide-mobile"><label for="person">對方暱稱/帳號 *</label><input id="person" required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="例如：尹淨漢"><div id="duplicateHint" class="hint duplicate" role="status" hidden></div></div>
+    <div class="field wide-mobile"><label for="day">交換日期 *</label><select id="day" required><option value="2027-01-08">1/8（五）</option><option value="2027-01-09">1/9（六）</option><option value="2027-01-10">1/10（日）</option></select></div>
     <div class="field full"><div id="offerRows"></div><button type="button" class="btn ghost" id="addOffer">＋新增應援品項</button></div>
     <div class="field"><label for="receiveName">對方提供的應援物</label><input id="receiveName" ></div>
-    <div class="field"><label for="receiveQty">交換數量</label><input id="receiveQty" type="number" min="0" step="1" value="0"></div>
-    <div class="field full"><label for="profile">對方主頁連結</label><input id="profile" type="url" placeholder="https://..."><a id="profilePreview" class="link" target="_blank" rel="noopener noreferrer" hidden>開啟對方主頁 ↗</a></div>
-    <div class="field full"><label for="photo">應援物照片</label><input id="photo" type="file" accept="image/*"><img id="photoPreview" hidden style="max-width:220px;max-height:180px;object-fit:contain;border-radius:10px"><button type="button" class="mini" id="removePhoto" hidden>移除照片</button></div><div class="field full"><label for="note">備註（地點、時間、其他交換內容）</label><textarea id="note"></textarea></div>
+    <div class="field"><label for="receiveQty">交換數量</label><input id="receiveQty" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+    <div class="field full"><label for="profile">對方主頁連結</label><input id="profile" type="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://..."><a id="profilePreview" class="link" target="_blank" rel="noopener noreferrer" hidden>開啟對方主頁 ↗</a></div>
+    <div class="field full"><label for="photo">應援物照片</label><input id="photo" type="file" accept="image/*"><p id="photoState" role="status" aria-live="polite"></p><img id="photoPreview" decoding="async" hidden style="max-width:220px;max-height:180px;object-fit:contain;border-radius:10px"><button type="button" class="mini" id="removePhoto" hidden>移除照片</button></div><div class="field full"><label for="note">備註（地點、時間、其他交換內容）</label><textarea id="note"></textarea></div>
    </div>
    <label class="checkline"><input type="checkbox" id="isDone"> 已經完成交換</label>
    </div><div class="editor-footer"><div class="editor-message" id="exchangeMessage" role="status"></div><div class="toolbar"><button class="btn" type="submit" id="saveBtn">儲存交換紀錄</button><button class="btn ghost" type="button" id="cancelEdit">取消</button></div>
@@ -191,35 +215,79 @@ function renderItems(){
   const n=usedFor(i.id),remain=Number(i.qty)-n,pct=Number(i.qty)?Math.max(0,Math.min(100,n/Number(i.qty)*100)):0;
   return `<div class="item"><div class="item-top"><span class="item-name">${esc(i.name)}</span><span class="item-numbers">總數 ${i.qty}　已安排 ${n}　<strong style="color:${remain<0?'#a65e55':'#557765'}">剩餘 ${remain}</strong></span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="record-meta">${days.map((d,k)=>`${fmtDate(d)}：庫存 ${i.daily[k]} ／ 剩餘 ${i.daily[k]-dayUsed(i.id,d)}`).join("<br>")}</div><div class="item-actions"><button class="mini" onclick="editItem('${i.id}')">修改庫存</button><button class="mini" onclick="deleteItem('${i.id}')">刪除</button></div></div>`;
  }).join(''):'<div class="empty">還沒有應援物品項，先新增吧！</div>';
- refreshOptions();
+ if(!$("exchangeDialog").hidden)refreshOptions();
 }
-function addOffer(o={itemId:'',qty:0}){const row=document.createElement('div');row.className='fields';row.style.marginBottom='10px';row.innerHTML=`<div class="field"><label>我提供的應援物 *</label><select class="offerItem" required></select></div><div class="field"><label>我提供的數量 *</label><input class="offerQty" type="number" min="1" step="1" required value="0"></div><button type="button" class="mini removeOffer">移除此品項</button>`;$('offerRows').append(row);refreshOptions();row.querySelector('select').value=o.itemId;row.querySelector('input').value=o.qty;row.querySelector('button').onclick=()=>{row.remove();syncOfferButtons()};syncOfferButtons()}
+function offerOptionsHTML(){
+ const d=$('day').value,k=days.indexOf(d),except=$('editId').value,used=new Map();
+ for(const r of data.records)if(r.day===d&&r.id!==except)for(const o of offers(r))used.set(o.itemId,(used.get(o.itemId)||0)+Number(o.qty));
+ return '<option value="">請選擇我提供的應援</option>'+data.items.map(i=>`<option value="${esc(i.id)}">${esc(i.name)}（當日剩餘 ${Number(i.daily[k])-(used.get(i.id)||0)}）</option>`).join('');
+}
+function addOffer(o={itemId:'',qty:0},options=offerOptionsHTML(),sync=true){
+ const row=document.createElement('div');row.className='fields offer-row';row.style.marginBottom='10px';
+ row.innerHTML=`<div class="field"><label>我提供的應援物 *</label><select class="offerItem" aria-label="我提供的應援物" required></select></div><div class="field"><label>提供數量 *</label><input class="offerQty" aria-label="我提供的數量" type="number" inputmode="numeric" min="1" step="1" required value="0"></div><button type="button" class="mini removeOffer">移除此品項</button>`;
+ const sel=row.querySelector('select');sel.innerHTML=options;sel.value=o.itemId;
+ row.querySelector('input').value=o.qty;row.querySelector('button').onclick=()=>{row.remove();syncOfferButtons()};
+ $('offerRows').append(row);if(sync)syncOfferButtons();
+}
 function syncOfferButtons(){const rows=$('offerRows').children;Array.from(rows).forEach(r=>r.querySelector('button').hidden=rows.length===1)}
-function setOffers(list){$('offerRows').replaceChildren();(list.length?list:[{itemId:'',qty:0}]).forEach(addOffer)}
-function refreshOptions(){const d=$('day').value,k=days.indexOf(d);document.querySelectorAll('.offerItem').forEach(sel=>{const prev=sel.value;sel.innerHTML='<option value="">請選擇我提供的應援</option>'+data.items.map(i=>`<option value="${esc(i.id)}">${esc(i.name)}（當日剩餘 ${Number(i.daily[k])-dayUsed(i.id,d,$('editId').value)}）</option>`).join('');sel.value=prev;});}
+function setOffers(list){$('offerRows').replaceChildren();const html=offerOptionsHTML();(list.length?list:[{itemId:'',qty:0}]).forEach(o=>addOffer(o,html,false));syncOfferButtons()}
+function refreshOptions(){const html=offerOptionsHTML();document.querySelectorAll('.offerItem').forEach(sel=>{const prev=sel.value;sel.innerHTML=html;sel.value=prev;})}
 $('addOffer').onclick=()=>addOffer();setOffers([]);
 $('day').addEventListener('change',refreshOptions);
 function safeUrl(v){try{const u=new URL(v);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 function updateLink(){const u=safeUrl($('profile').value);$('profilePreview').hidden=!u;$('profilePreview').href=u||'#'}
 $('profile').addEventListener('input',updateLink);
 let photoData='',photoBusy=false,photoVersion=0;
-function showPhoto(){ $('photoPreview').hidden=!photoData;$('removePhoto').hidden=!photoData;if(photoData)$('photoPreview').src=photoData;else $('photoPreview').removeAttribute('src'); }
-$('removePhoto').onclick=()=>{photoVersion++;photoBusy=false;photoData='';$('photo').value='';showPhoto()};
-$('photo').onchange=async()=>{const f=$('photo').files[0];if(!f)return;const version=++photoVersion;photoBusy=true;try{const img=new Image();const url=URL.createObjectURL(f);try{img.src=url;await img.decode();const scale=Math.min(1,900/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height);if(version===photoVersion){photoData=c.toDataURL('image/jpeg',.65);showPhoto()}}finally{URL.revokeObjectURL(url)}}catch(e){toast('照片讀取失敗，請改用 JPG 或 PNG')}finally{if(version===photoVersion)photoBusy=false}};
+function showPhoto(){ $('photoPreview').hidden=!photoData;$('removePhoto').hidden=!photoData&&!photoBusy;if(photoData){if($('photoPreview').src!==photoData)$('photoPreview').src=photoData}else $('photoPreview').removeAttribute('src'); }
+function setPhotoBusy(busy){photoBusy=busy;$('saveBtn').disabled=busy;$('photoState').textContent=busy?'照片處理中，仍可填寫其他欄位…':'';$('removePhoto').hidden=!photoData&&!busy}
+function resetPhoto(value=''){photoVersion++;photoData=value;$('photo').value='';setPhotoBusy(false);showPhoto()}
+$('removePhoto').onclick=()=>resetPhoto();
+function encodePhoto(canvas){
+ if(!canvas.toBlob)return Promise.resolve(canvas.toDataURL('image/jpeg',.65));
+ return new Promise((resolve,reject)=>canvas.toBlob(blob=>{
+  if(!blob){reject(Error('encode'));return}const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('read'));reader.readAsDataURL(blob)
+ },'image/jpeg',.65));
+}
+$('photo').onchange=async()=>{
+ const f=$('photo').files[0];if(!f)return;const version=++photoVersion;setPhotoBusy(true);
+ try{
+  const img=new Image(),url=URL.createObjectURL(f);
+  try{
+   img.src=url;await img.decode();if(version!==photoVersion)return;
+   const scale=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement('canvas');
+   c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));
+   c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+   const encoded=await encodePhoto(c);if(version===photoVersion){photoData=encoded;showPhoto()}
+  }finally{URL.revokeObjectURL(url)}
+ }catch(e){if(version===photoVersion){$('photo').value='';toast('照片讀取失敗，請改用 JPG 或 PNG')}}
+ finally{if(version===photoVersion)setPhotoBusy(false)}
+};
 const normalizeText=v=>String(v??'').normalize('NFKC').trim().toLowerCase();
 const normalizePerson=v=>normalizeText(v).replace(/^[@＠]+/,'').replace(/\s+/g,'');
 function profileIdentity(v){try{const u=new URL(v);return u.hostname.toLowerCase().replace(/^www\./,'')+u.pathname.replace(/\/+$/,'').toLowerCase()}catch{return ''}}
 function duplicateMatches(person,profile,id=''){const n=normalizePerson(person),u=profileIdentity(profile);return data.records.filter(r=>r.id!==id&&((n&&normalizePerson(r.person)===n)||(u&&profileIdentity(r.profile)===u)))}
 function updateDuplicate(){const list=duplicateMatches($('person').value,$('profile').value,$('editId').value),el=$('duplicateHint');el.hidden=!list.length;el.textContent=list.length?'此帳號已有 '+list.length+' 筆紀錄（'+[...new Set(list.map(r=>fmtDate(r.day)))].join('、')+'），請確認是否重複。':''}
-$('person').addEventListener('input',updateDuplicate);$('profile').addEventListener('input',updateDuplicate);
+let duplicateTimer;function scheduleDuplicate(){clearTimeout(duplicateTimer);duplicateTimer=setTimeout(updateDuplicate,140)}
+$('person').addEventListener('input',scheduleDuplicate);$('profile').addEventListener('input',scheduleDuplicate);
 function itemName(id){return data.items.find(i=>i.id===id)?.name||'已刪除品項'}
-function selectDay(day){activeDay=day;document.querySelectorAll('[data-day]').forEach(b=>{b.classList.toggle('active',b.dataset.day===day);b.setAttribute('aria-pressed',String(b.dataset.day===day))});renderRecords()}
+function selectDay(day,redraw=true){activeDay=day;document.querySelectorAll('[data-day]').forEach(b=>{b.classList.toggle('active',b.dataset.day===day);b.setAttribute('aria-pressed',String(b.dataset.day===day))});if(redraw)renderRecords()}
 function renderProgress(){
  $('exchangeProgress').innerHTML='<div class="record-progress">'+days.map(d=>{const list=data.records.filter(r=>r.day===d),done=list.filter(r=>r.done).length,people=new Set(list.map(r=>normalizePerson(r.person)||profileIdentity(r.profile)||r.id)).size;return `<button type="button" class="progress-day ${activeDay===d?'selected':''}" data-progress-day="${d}" aria-pressed="${activeDay===d}"><b>${fmtDate(d)}</b><div class="bar"><i style="width:${list.length?done/list.length*100:0}%"></i></div><small>交換對象 ${people} 人</small><small>完成 ${done}/${list.length} 筆</small><small>待交換 ${list.length-done} 筆</small></button>`}).join('')+'</div>';
  $('exchangeProgress').querySelectorAll('[data-progress-day]').forEach(b=>b.onclick=()=>selectDay(b.dataset.progressDay));
 }
 function openRecordPhoto(id){const r=data.records.find(x=>x.id===id);if(!r||!/^data:image\/jpeg;base64,/.test(r.photo||''))return;$('largePhoto').src=r.photo;$('photoTitle').textContent=r.person+'｜應援物照片';$('photoDialog').showModal()}
 $('closePhoto').onclick=()=>$('photoDialog').close();$('photoDialog').addEventListener('close',()=>$('largePhoto').removeAttribute('src'));
+let recordPhotoObserver=null;
+function loadRecordPhotos(list){
+ if(recordPhotoObserver){recordPhotoObserver.disconnect();recordPhotoObserver=null}
+ const photos=new Map(list.filter(r=>/^data:image\/jpeg;base64,/.test(r.photo||'')).map(r=>[r.id,r.photo]));
+ const images=Array.from($('records').querySelectorAll('[data-record-photo]'));
+ if(!images.length)return;
+ const load=img=>{const src=photos.get(img.dataset.recordPhoto);if(src)img.src=src};
+ if(typeof IntersectionObserver==='undefined'){images.forEach(load);return}
+ recordPhotoObserver=new IntersectionObserver((entries,observer)=>{for(const entry of entries)if(entry.isIntersecting){load(entry.target);observer.unobserve(entry.target)}},{rootMargin:'250px'});
+ images.forEach(img=>recordPhotoObserver.observe(img));
+}
 function renderRecords(){
  const hasRecords=data.records.length>0,hasItems=data.items.length>0;
  $('exchangeEmpty').hidden=hasRecords;$('recordTools').hidden=!hasRecords;
@@ -236,32 +304,50 @@ function renderRecords(){
  $('recordCount').textContent=`顯示 ${arr.length} 筆／共 ${scoped.length} 筆`;
  $('records').innerHTML=arr.length?arr.map(r=>{
  const photo=/^data:image\/jpeg;base64,/.test(r.photo||'');
- return `<article class="record ${r.done?'is-done':''}"><div class="record-top"><div><div class="person">${esc(r.person)}</div><div class="date">${fmtDate(r.day)}</div></div><span class="status ${r.done?'done':''}">${r.done?'已完成':'待交換'}</span></div><div class="record-pair"><div><div class="hint">我提供</div>${offers(r).map(o=>`<div class="offer-line">${esc(itemName(o.itemId))} × ${Number(o.qty)}</div>`).join('')}</div><div><div class="hint">對方提供</div><div class="offer-line">${esc(r.receiveName||'未填寫')}${r.receiveName?' × '+Number(r.receiveQty||0):''}</div></div></div>${r.note?`<div class="record-note">備註：${esc(r.note)}</div>`:''}${photo?`<button type="button" class="photo-button" data-action="photo" data-id="${esc(r.id)}" aria-label="放大應援物照片"><img class="record-photo" src="${esc(r.photo)}" alt="應援物照片" loading="lazy"></button>`:''}<div class="record-links">${safeUrl(r.profile)?`<a class="link" href="${esc(safeUrl(r.profile))}" target="_blank" rel="noopener noreferrer">開啟對方主頁 ↗</a>`:''}${photo?`<button type="button" class="mini" data-action="photo" data-id="${esc(r.id)}">放大照片</button>`:''}</div><div class="record-actions"><button type="button" class="btn complete-btn" data-action="toggle" data-id="${esc(r.id)}">${r.done?'改回待交換':'✓ 完成交換'}</button><button type="button" class="mini" data-action="edit" data-id="${esc(r.id)}">編輯</button><button type="button" class="mini" data-action="delete" data-id="${esc(r.id)}">刪除</button></div></article>`
+ return `<article class="record ${r.done?'is-done':''}"><div class="record-top"><div><div class="person">${esc(r.person)}</div><div class="date">${fmtDate(r.day)}</div></div><span class="status ${r.done?'done':''}">${r.done?'已完成':'待交換'}</span></div><div class="record-pair"><div><div class="hint">我提供</div>${offers(r).map(o=>`<div class="offer-line">${esc(itemName(o.itemId))} × ${Number(o.qty)}</div>`).join('')}</div><div><div class="hint">對方提供</div><div class="offer-line">${esc(r.receiveName||'未填寫')}${r.receiveName?' × '+Number(r.receiveQty||0):''}</div></div></div>${r.note?`<div class="record-note">備註：${esc(r.note)}</div>`:''}${photo?`<button type="button" class="photo-button" data-action="photo" data-id="${esc(r.id)}" aria-label="放大應援物照片"><img class="record-photo" data-record-photo="${esc(r.id)}" alt="應援物照片" width="106" height="106" decoding="async" loading="lazy"></button>`:''}<div class="record-links">${safeUrl(r.profile)?`<a class="link" href="${esc(safeUrl(r.profile))}" target="_blank" rel="noopener noreferrer">開啟對方主頁 ↗</a>`:''}${photo?`<button type="button" class="mini" data-action="photo" data-id="${esc(r.id)}">放大照片</button>`:''}</div><div class="record-actions"><button type="button" class="btn complete-btn" data-action="toggle" data-id="${esc(r.id)}">${r.done?'改回待交換':'✓ 完成交換'}</button><button type="button" class="mini" data-action="edit" data-id="${esc(r.id)}">編輯</button><button type="button" class="mini" data-action="delete" data-id="${esc(r.id)}">刪除</button></div></article>`
  }).join(''):hasRecords?'<div class="empty">沒有符合條件的交換紀錄。</div>':'';
+ loadRecordPhotos(arr);
 }
 $('records').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const fn={photo:openRecordPhoto,toggle:toggleDone,edit:editRecord,delete:deleteRecord}[b.dataset.action];if(fn)fn(b.dataset.id)});
 document.querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>{activeStatus=b.dataset.status;renderRecords()});
 $('clearSearch').onclick=()=>{$('search').value='';renderRecords();$('search').focus()};
 function render(){totals();renderItems();renderRecords()}
-let activeEditor=null,editorReturnFocus=null;
+let activeEditor=null,editorReturnFocus=null,viewportFrame=0,lastViewportHeight=-1,lastViewportTop=-1,editorScrollY=0,bodyLocked=false;
 function syncEditorViewport(){
  if(!activeEditor)return;const el=$(activeEditor),v=window.visualViewport;
- if(v){el.style.setProperty('--editor-height',v.height+'px');el.style.setProperty('--editor-top',v.offsetTop+'px')}
+ if(v){const height=Math.round(v.height),top=Math.round(v.offsetTop);
+  if(height!==lastViewportHeight){el.style.setProperty('--editor-height',height+'px');lastViewportHeight=height}
+  if(top!==lastViewportTop){el.style.setProperty('--editor-top',top+'px');lastViewportTop=top}
+ }
+}
+function scheduleEditorViewport(){
+ if(!activeEditor||viewportFrame)return;
+ if(typeof requestAnimationFrame!=='function'){syncEditorViewport();return}
+ viewportFrame=requestAnimationFrame(()=>{viewportFrame=0;syncEditorViewport()});
 }
 function openDialog(id){
  const el=$(id);if(!el.hidden)return;
  if(activeEditor)closeDialog(activeEditor);
- editorReturnFocus=document.activeElement;activeEditor=id;el.hidden=false;
- el.querySelector('.editor-dialog').scrollTop=0;
+ editorReturnFocus=document.activeElement;activeEditor=id;lastViewportHeight=-1;lastViewportTop=-1;
+ // Lock the backing document to prevent iOS scroll chaining while the keyboard is open.
+ if(id==='exchangeDialog'&&window.matchMedia&&window.matchMedia('(max-width:760px)').matches){
+  editorScrollY=window.scrollY||0;document.body.style.top=-editorScrollY+'px';document.body.classList.add('mobile-editor-lock');bodyLocked=true;
+ }
+ el.hidden=false;el.querySelector('.editor-dialog').scrollTop=0;
+ if(id==='exchangeDialog')el.querySelector('.editor-body').scrollTop=0;
  document.body.classList.add('editor-open');$('appWrap').inert=true;syncEditorViewport();
  $(id==='itemDialog'?'closeItemDialog':'closeExchangeDialog').focus({preventScroll:true});
 }
 function closeDialog(id){
- const el=$(id);if(el.hidden)return;el.hidden=true;activeEditor=null;
+ const el=$(id);if(el.hidden)return;
+ if(document.activeElement&&el.contains&&el.contains(document.activeElement))document.activeElement.blur();
+ el.hidden=true;activeEditor=null;
+ if(viewportFrame&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(viewportFrame);viewportFrame=0;
  document.body.classList.remove('editor-open');$('appWrap').inert=false;
+ if(bodyLocked){document.body.classList.remove('mobile-editor-lock');document.body.style.top='';window.scrollTo(0,editorScrollY);bodyLocked=false}
  if(editorReturnFocus&&editorReturnFocus.isConnected)editorReturnFocus.focus({preventScroll:true});editorReturnFocus=null;
 }
-if(window.visualViewport){window.visualViewport.addEventListener('resize',syncEditorViewport);window.visualViewport.addEventListener('scroll',syncEditorViewport)}
+if(window.visualViewport){window.visualViewport.addEventListener('resize',scheduleEditorViewport,{passive:true});window.visualViewport.addEventListener('scroll',scheduleEditorViewport,{passive:true})}
 function editorKeys(e){
  if(e.key==='Escape'){e.preventDefault();if(activeEditor==='itemDialog')cancelItem();else if(activeEditor==='exchangeDialog')cancelExchange();return}
  if(e.key!=='Tab')return;
@@ -288,8 +374,10 @@ function storeItem(){try{
  }catch(err){$('itemMessage').textContent='儲存失敗：'+err.message}}
 $('saveItemBtn').onclick=storeItem;$('itemForm').onsubmit=e=>{e.preventDefault();storeItem()};
 function deleteItem(id){if(data.records.some(r=>offers(r).some(o=>o.itemId===id))){toast('此品項仍有交換紀錄，請先刪除或修改紀錄');return}if(confirm('確定刪除此應援品項？')){const previous=data.items;data.items=data.items.filter(i=>i.id!==id);save();if(!persistent){data.items=previous;toast('刪除未成功，原品項已保留');return}render();toast('應援物已刪除')}}
-function resetForm(){ $('exchangeForm').reset();photoVersion++;photoBusy=false;photoData='';showPhoto();updateLink();$('editId').value='';setOffers([]);$('receiveQty').value=0;$('formTitle').textContent='新增交換紀錄';$('saveBtn').textContent='儲存交換紀錄';$('cancelEdit').hidden=false; $('exchangeMessage').textContent='';refreshOptions();updateDuplicate(); }
-function startExchange(){if(!data.items.length){showPage('mine');return}resetForm();if(activeDay!=='all'){$('day').value=activeDay;refreshOptions()}openDialog('exchangeDialog')}
+function resetForm(defaultDay=days[0]){
+ $('exchangeForm').reset();resetPhoto();updateLink();$('editId').value='';$('day').value=defaultDay;setOffers([]);$('receiveQty').value=0;$('formTitle').textContent='新增交換紀錄';$('saveBtn').textContent='儲存交換紀錄';$('cancelEdit').hidden=false;$('exchangeMessage').textContent='';updateDuplicate();
+}
+function startExchange(){if(!data.items.length){showPage('mine');return}resetForm(activeDay==='all'?days[0]:activeDay);openDialog('exchangeDialog')}
 function cancelExchange(){closeDialog('exchangeDialog');resetForm()}
 $('createFirstExchange').onclick=startExchange;$('createExchange').onclick=startExchange;$('closeExchangeDialog').onclick=cancelExchange;
 
@@ -307,11 +395,11 @@ $('exchangeForm').addEventListener('submit',e=>{
  const rec={id:id||uid(),person:$('person').value.trim(),day:$('day').value,itemId:list[0].itemId,qty:list[0].qty,offers:list,receiveName:$('receiveName').value.trim(),receiveQty,profile:safeUrl($('profile').value.trim()),photo:photoData,note:$('note').value.trim(),done:$('isDone').checked};
  const duplicates=duplicateMatches(rec.person,rec.profile,id);if(duplicates.length&&!confirm('這位交換對象已有 '+duplicates.length+' 筆紀錄（'+[...new Set(duplicates.map(r=>fmtDate(r.day)))].join('、')+'）。仍要儲存這筆交換嗎？'))return;
  const previous=data.records.slice();if(old)data.records[data.records.findIndex(r=>r.id===id)]=rec;else data.records.push(rec);
- save();if(!persistent){data.records=previous;toast('儲存失敗，請先備份或釋放儲存空間');return}closeDialog('exchangeDialog');resetForm();if(activeDay!=='all')selectDay(rec.day);if(activeStatus!=='all')activeStatus=rec.done?'done':'pending';$('search').value='';render();toast(old?'交換紀錄已更新':'已新增交換紀錄');
+ save();if(!persistent){data.records=previous;toast('儲存失敗，請先備份或釋放儲存空間');return}closeDialog('exchangeDialog');resetForm();if(activeDay!=='all')selectDay(rec.day,false);if(activeStatus!=='all')activeStatus=rec.done?'done':'pending';$('search').value='';render();toast(old?'交換紀錄已更新':'已新增交換紀錄');
 });
 function editRecord(id){
  const r=data.records.find(x=>x.id===id);if(!r)return;
- $('editId').value=r.id;$('person').value=r.person;$('day').value=r.day;setOffers(offers(r));$('receiveName').value=r.receiveName||'';$('receiveQty').value=Number(r.receiveQty||0);$('profile').value=r.profile||'';updateLink();photoVersion++;photoBusy=false;photoData=r.photo||'';$('photo').value='';showPhoto();$('note').value=r.note||'';$('isDone').checked=r.done;
+ $('editId').value=r.id;$('person').value=r.person;$('day').value=r.day;setOffers(offers(r));$('receiveName').value=r.receiveName||'';$('receiveQty').value=Number(r.receiveQty||0);$('profile').value=r.profile||'';updateLink();resetPhoto(r.photo||'');$('note').value=r.note||'';$('isDone').checked=r.done;
  $('formTitle').textContent='編輯交換紀錄';$('saveBtn').textContent='儲存修改';$('cancelEdit').hidden=false;updateDuplicate();
  $('exchangeMessage').textContent='';openDialog('exchangeDialog');
 }
@@ -334,7 +422,7 @@ if('serviceWorker' in navigator && location.protocol==='https:')navigator.servic
 <script>
 (()=>{
  const d=document.getElementById('introDialog'),box=document.getElementById('disableReminder'),status=document.getElementById('reminderStatus');
- const key='jxj_intro_preferences_v2',version='2.1.2';
+ const key='jxj_intro_preferences_v2',version='2.1.3';
  let prefs={disabled:false,lastDay:'',lastVersion:''};
  try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved&&typeof saved==='object')prefs={disabled:saved.disabled===true,lastDay:typeof saved.lastDay==='string'?saved.lastDay:'',lastVersion:typeof saved.lastVersion==='string'?saved.lastVersion:''}}catch(e){}
  function localDay(){const now=new Date();return [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-')}
@@ -354,5 +442,5 @@ if('serviceWorker' in navigator && location.protocol==='https:')navigator.servic
  document.addEventListener('visibilitychange',auto);window.addEventListener('pageshow',auto);auto();
 })();
 </script><script>
-(()=>{const version='2.1.2',button=document.getElementById('checkUpdate'),status=document.getElementById('updateStatus');let ready=false;button.onclick=async()=>{if(ready){location.replace(new URL('./?v='+Date.now(),location.href).href);return;}button.disabled=true;status.textContent='正在檢查更新…';try{const url=new URL('./index.html',location.href);url.searchParams.set('check',Date.now());const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw Error('network');const doc=new DOMParser().parseFromString(await res.text(),'text/html');const latest=doc.querySelector('meta[name="jxj-version"]')?.content;if(!latest)throw Error('version');if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update();}if(latest===version){status.textContent='目前已是最新版本 v'+version;}else{ready=true;status.textContent='發現新版 v'+latest+'，請先儲存正在編輯的表單。';button.textContent='重新載入新版';}}catch(e){status.textContent='無法確認更新，請確認網路連線後再試。';}finally{button.disabled=false;}};})();
+(()=>{const version='2.1.3',button=document.getElementById('checkUpdate'),status=document.getElementById('updateStatus');let ready=false;button.onclick=async()=>{if(ready){location.replace(new URL('./?v='+Date.now(),location.href).href);return;}button.disabled=true;status.textContent='正在檢查更新…';try{const url=new URL('./index.html',location.href);url.searchParams.set('check',Date.now());const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw Error('network');const doc=new DOMParser().parseFromString(await res.text(),'text/html');const latest=doc.querySelector('meta[name="jxj-version"]')?.content;if(!latest)throw Error('version');if('serviceWorker' in navigator){const reg=await navigator.serviceWorker.getRegistration();if(reg)await reg.update();}if(latest===version){status.textContent='目前已是最新版本 v'+version;}else{ready=true;status.textContent='發現新版 v'+latest+'，請先儲存正在編輯的表單。';button.textContent='重新載入新版';}}catch(e){status.textContent='無法確認更新，請確認網路連線後再試。';}finally{button.disabled=false;}};})();
 </script></body></html>
